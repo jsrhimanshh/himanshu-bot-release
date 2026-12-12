@@ -1,0 +1,7 @@
+﻿node_modules/
+ov_cache/
+.env
+auth_info*/
+session*/
+
+.env
