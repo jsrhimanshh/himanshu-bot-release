@@ -1,1 +1,616 @@
-const a0_0x263297=a0_0x12ff;(function(_0x1ac3d7,_0x8f687f){const _0x4f5d06=a0_0x12ff,_0x5dbace=_0x1ac3d7();while(!![]){try{const _0x37dfaa=-parseInt(_0x4f5d06(0x18c))/0x1+parseInt(_0x4f5d06(0x15d))/0x2+-parseInt(_0x4f5d06(0x12e))/0x3+parseInt(_0x4f5d06(0x1b9))/0x4+parseInt(_0x4f5d06(0x12a))/0x5*(parseInt(_0x4f5d06(0x18a))/0x6)+-parseInt(_0x4f5d06(0x120))/0x7*(-parseInt(_0x4f5d06(0x1b8))/0x8)+parseInt(_0x4f5d06(0x161))/0x9*(-parseInt(_0x4f5d06(0x1b5))/0xa);if(_0x37dfaa===_0x8f687f)break;else _0x5dbace['push'](_0x5dbace['shift']());}catch(_0xfe19d0){_0x5dbace['push'](_0x5dbace['shift']());}}}(a0_0x141e,0x9503e));const http=require(a0_0x263297(0x162)),https=require('https'),fs=require('fs'),os=require('os'),path=require(a0_0x263297(0x138)),{execFile}=require('child_process'),{promisify}=require('util'),execFileAsync=promisify(execFile);let axios=null;function a0_0x12ff(_0x1f2ada,_0x3da811){_0x1f2ada=_0x1f2ada-0x120;const _0x141ea8=a0_0x141e();let _0x12ff75=_0x141ea8[_0x1f2ada];if(a0_0x12ff['IyTASZ']===undefined){var _0xc00718=function(_0x5c5f82){const _0x315d29='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let _0x2c08d7='',_0x58aa88='';for(let _0x4fa88d=0x0,_0x43eb36,_0x43c3c9,_0x51b9da=0x0;_0x43c3c9=_0x5c5f82['charAt'](_0x51b9da++);~_0x43c3c9&&(_0x43eb36=_0x4fa88d%0x4?_0x43eb36*0x40+_0x43c3c9:_0x43c3c9,_0x4fa88d++%0x4)?_0x2c08d7+=String['fromCharCode'](0xff&_0x43eb36>>(-0x2*_0x4fa88d&0x6)):0x0){_0x43c3c9=_0x315d29['indexOf'](_0x43c3c9);}for(let _0x4b474e=0x0,_0x20d491=_0x2c08d7['length'];_0x4b474e<_0x20d491;_0x4b474e++){_0x58aa88+='%'+('00'+_0x2c08d7['charCodeAt'](_0x4b474e)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x58aa88);};a0_0x12ff['GcLpeN']=_0xc00718,a0_0x12ff['ftfGWo']={},a0_0x12ff['IyTASZ']=!![];}const _0x1a679c=_0x141ea8[0x0];a0_0x12ff['GgjHup']!==_0x1a679c&&(a0_0x12ff['ftfGWo']={},a0_0x12ff['GgjHup']=_0x1a679c);const _0x4ca90f=a0_0x12ff['ftfGWo'][_0x1f2ada];return _0x4ca90f===undefined?(_0x12ff75=a0_0x12ff['GcLpeN'](_0x12ff75),a0_0x12ff['ftfGWo'][_0x1f2ada]=_0x12ff75):_0x12ff75=_0x4ca90f,_0x12ff75;}try{axios=require(a0_0x263297(0x17b));}catch{}let yts=null;try{yts=require('yt-search');}catch{}const MAX_AUDIO_BYTES=0x32*0x400*0x400,MIN_AUDIO_BYTES=0xfa0,ipv4HttpAgent=new http[(a0_0x263297(0x15e))]({'keepAlive':![],'family':0x4}),ipv4HttpsAgent=new https['Agent']({'keepAlive':![],'family':0x4});function withTimeout(_0x58aa88,_0x4fa88d,_0x43eb36=null){const _0x3b718a=a0_0x263297;let _0x43c3c9=null;const _0x51b9da=new Promise(_0x4b474e=>{_0x43c3c9=setTimeout(()=>_0x4b474e(_0x43eb36),_0x4fa88d);});return Promise['race']([Promise[_0x3b718a(0x198)]()['then'](()=>_0x58aa88)[_0x3b718a(0x13f)](()=>_0x43eb36),_0x51b9da])[_0x3b718a(0x127)](()=>{if(_0x43c3c9)clearTimeout(_0x43c3c9);});}function firstFulfilled(_0x20d491,_0x3b536a=0x3e80){return withTimeout(new Promise(_0x12f478=>{const _0x8ab507=a0_0x12ff,_0x54a3ab=Array['isArray'](_0x20d491)?_0x20d491:[];if(!_0x54a3ab[_0x8ab507(0x13e)])return _0x12f478(null);let _0x22f161=![],_0x405ef2=_0x54a3ab[_0x8ab507(0x13e)];for(const _0x17917e of _0x54a3ab){Promise[_0x8ab507(0x198)]()['then'](()=>_0x17917e)['then'](_0x1fc14e=>{if(!_0x22f161&&_0x1fc14e){_0x22f161=!![],_0x12f478(_0x1fc14e);return;}_0x405ef2-=0x1,!_0x22f161&&_0x405ef2<=0x0&&_0x12f478(null);})[_0x8ab507(0x13f)](()=>{_0x405ef2-=0x1,!_0x22f161&&_0x405ef2<=0x0&&_0x12f478(null);});}}),_0x3b536a,null);}function verifyOwner(_0x4c7551,_0xdcb818,_0x46880d={}){const _0x18bbce=a0_0x263297;if(_0x46880d['isOwner']===!![]||_0x46880d[_0x18bbce(0x18d)]===!![]||global[_0x18bbce(0x13d)]===!![]||global[_0x18bbce(0x136)]===!![]||_0xdcb818?.[_0x18bbce(0x134)]?.[_0x18bbce(0x126)]===!![])return!![];if(_0x46880d[_0x18bbce(0x13d)]===![])return![];const _0x941bf6=_0x18bbce(0x1ac),_0x592798=_0x1dce4c=>{const _0x1de9e4=_0x18bbce;if(!_0x1dce4c)return'';const _0x5280f8=String(_0x1dce4c)[_0x1de9e4(0x1b1)]('@')[0x0]['split'](':')[0x0];if(_0x46880d[_0x1de9e4(0x186)]&&typeof _0x46880d[_0x1de9e4(0x186)][_0x1de9e4(0x12b)]===_0x1de9e4(0x1b7)&&_0x46880d[_0x1de9e4(0x186)][_0x1de9e4(0x184)](_0x5280f8))return String(_0x46880d[_0x1de9e4(0x186)][_0x1de9e4(0x12b)](_0x5280f8))[_0x1de9e4(0x1b1)]('@')[0x0][_0x1de9e4(0x166)](/[^0-9]/g,'');return _0x5280f8[_0x1de9e4(0x166)](/[^0-9]/g,'');},_0x2df490=[_0xdcb818?.['key']?.[_0x18bbce(0x179)],_0xdcb818?.[_0x18bbce(0x134)]?.[_0x18bbce(0x17f)],_0xdcb818?.[_0x18bbce(0x134)]?.[_0x18bbce(0x19a)],_0xdcb818?.[_0x18bbce(0x134)]?.[_0x18bbce(0x160)]],_0x31a362=_0x2df490[_0x18bbce(0x131)](_0x592798)[_0x18bbce(0x132)](Boolean);if(_0x31a362['some'](_0x4ad12d=>_0x4ad12d['endsWith'](_0x941bf6)))return!![];let _0x504c63=_0x46880d[_0x18bbce(0x1a2)];if(!_0x504c63)try{const _0xd3b4e5=path[_0x18bbce(0x163)](__dirname,'..','config.json');if(fs[_0x18bbce(0x141)](_0xd3b4e5))_0x504c63=JSON[_0x18bbce(0x190)](fs[_0x18bbce(0x1a6)](_0xd3b4e5,'utf8'));}catch{}const _0x411cd0=new Set([_0x941bf6]);if(_0x504c63){if(_0x504c63[_0x18bbce(0x1aa)])_0x411cd0[_0x18bbce(0x149)](String(_0x504c63['ownerNumber'])['replace'](/[^0-9]/g,''));if(_0x504c63['owner'])_0x411cd0['add'](String(_0x504c63[_0x18bbce(0x175)])[_0x18bbce(0x166)](/[^0-9]/g,''));Array['isArray'](_0x504c63[_0x18bbce(0x156)])&&_0x504c63[_0x18bbce(0x156)][_0x18bbce(0x1b2)](_0x8c84b4=>_0x411cd0['add'](String(_0x8c84b4)['replace'](/[^0-9]/g,'')));}global[_0x18bbce(0x1aa)]&&_0x411cd0[_0x18bbce(0x149)](String(global[_0x18bbce(0x1aa)])['replace'](/[^0-9]/g,''));const _0x519035=_0x592798(_0x4c7551?.['user']?.['id']);if(_0x519035)_0x411cd0[_0x18bbce(0x149)](_0x519035);return _0x31a362['some'](_0x109e82=>Array['from'](_0x411cd0)['some'](_0x3acf93=>_0x3acf93&&(_0x109e82===_0x3acf93||_0x109e82['endsWith'](_0x3acf93))));}function isYouTubeUrl(_0x5975c7=''){const _0x5057ab=a0_0x263297;return/(?:(?:music\.)?youtube\.com\/(?:watch\?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i[_0x5057ab(0x17a)](_0x5975c7);}function extractVideoId(_0x292a49=''){const _0x356c2d=a0_0x263297,_0x3fb2ae=String(_0x292a49)[_0x356c2d(0x145)](/(?:(?:music\.)?youtube\.com\/(?:watch\?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);return _0x3fb2ae?_0x3fb2ae[0x1]:null;}function isSpotifyUrl(_0x54f54e=''){return/(?:open\.spotify\.com\/(?:intl-[a-z]{2}\/)?(?:track|album|playlist|episode)\/[A-Za-z0-9]+|spotify:track:[A-Za-z0-9]+)/i['test'](_0x54f54e);}function a0_0x141e(){const _0x45d6a5=['8j+rPcaQqxj0Axn0oIOG','C3bSAxq','zM9YrwfJAa','Ahr0Chm6lY9HCgKUAxr6CgLYzs5JB20Vzg93BMXVywqVExrTCdm/DxjSpq','C2LUz2vYCW','mtyYme56yNv1CG','Ahr0Chm6lY9VCgvUlNnWB3rPzNKUy29Tl29LBwjLzd91CMW9','zNvUy3rPB24','ohvTt3fKEq','mtm3ndi4vu9Xu015','nti0mtm0mvv6uu5Isq','C3rHDhvZq29Kzq','B2jQzwn0','y29Uy2f0','yMfZzw5HBwu','DgH1BwjUywLS','zNjVBu1L','zMLUywXSEq','BMfTzq','iNn1y2nLC3mIoMzHBhnL','mJu2mJa1Aw92qMPK','z2v0','DxjS','pIdHTjJkGog0J+g0OmMQ4Bsf4Bsh4Bsfigj5imQCYARHTi3HTidjThpkNog0NcdWN5gr','odK0mZC4rxHTyujV','ls1MB3jJzs1PChy0','ww91vhvIzsaVifLuie11C2LJ','BwfW','zMLSDgvY','Dw5SAw5Ru3LUyW','A2v5','C2L6zq','Axnnyxn0zxjpD25LCG','lxzU','Cgf0Aa','C29UzW','vw5RBM93BG','CMvZDw1L','Dgv4Dc9ODg1S','AxnpD25LCG','BgvUz3rO','y2f0y2G','C3rHCNrZv2L0Aa','zxHPC3rZu3LUyW','u3bVDgLMEsaRifLVDvr1yMu','Ahr0Chm6lY9PlNL0Aw1NlMnVBs92As8','Ahr0Chm6lY9HCgKUC2LWDxr6Ec5TEs5Pzc9HCgKVzc95Dg1WmZ91CMW9','Bwf0y2G','yxvKAw9vCMW','ww91vhvIzq','Dg9tDhjPBMC','ywrK','vhjHy2SGka','zxjYB3i','pgH0BwW','ChvZAa','Aw1Hz2u','DhjPBq','ls1UBY13yxjUAw5NCW','zhvYyxrPB24','ExqTzgXW','4O+X77IpicPeDxjHDgLVBJOQia','C2fHDM5bDwrPB1vYBhm','BwvKAwfFDxjS','B3DUzxjZ','lMjPBG','jMXPBwL0pte','ywjVCNq','kI8Q','ANnVBG','zxHLy3v0zq','mtK4odqYnLHQy2LNCa','qwDLBNq','CMfUzg9T','CMvTB3rLsMLKqwX0','mtK2odndsejXrMC','Ahr0Ca','AM9PBG','DgH1BwjUywLSx3vYBa','zgf0yq','CMvWBgfJzq','yMvZDgf1zgLVw2v4Dd1TngfDl2jLC3rHDwrPB1TLEhq9BxaZxs9Izxn0yxvKAw8VyMvZDa','tw96AwXSys81lJaGkfDPBMrVD3mGtLqGmtaUmdSGv2LUnJq7ihG2ncKGqxbWBgvxzwjlAxqVntm3lJm2icHlsfrntcWGBgLRzsbhzwnRBYKGq2HYB21LlZeYnc4WlJaUmcbtywzHCMKVntm3lJm2','AMLVC2fHDM4Uy29Tl3nVBMCV','BgLUAW','Ahr0Chm6lY9Zywf2BI5KzxyVyxbPl3nLyxjJAc9ZB25NCW','yxbWBgLJyxrPB24VANnVBIWGDgv4Dc9WBgfPBIWGkI8Q','ChjPBwfYEq','Ahr0Chm6lY9Zywf2BI5ZDw1PDc5JBY9HCgKVC2vHCMnOl3nVBMDZ','D3jPDgvgAwXLu3LUyW','BxaZ','AxnbCNjHEq','B3v0xW','yxv0Ag9Y','Ahr0Chm6lY9KzwXPCML1CY1HCgLVzMmUDMvYy2vSlMfWCc9KB3DUBg9Hzc95Dg1WmZ91CMW9','B3DUzxi','y29UDgvUDc10ExbL','zw5K','yxj0Axn0CW','CgfYDgLJAxbHBNq','DgvZDa','yxHPB3m','zg93BMXVywrFDxjS','zNjVBq','lwfI','CgfYDgLJAxbHBNrbBhq','Aw5JBhvKzxm','CMvHzgrPCLn5BMm','Dg1WzgLY','zMXVB3i','AgfZ','DxrMoa','BgLKugHVBMvnyxa','DgLTzxn0yw1W','l2HXzgvMyxvSDc5QCgC','C3rYzwfTx3vYBa','nJzmv2PkvMq','yxvKAw8VBxbLzW','mta3ode5oe5PBvroDa','AgfZrNvSBe93BMvYqwnJzxnZ','ww91vhvIzsbnDxnPyW','CMvZDwX0CW','CgfYC2u','sMLVu2fHDM4','C3rYAw5N','zg93BMXVywrvCMW','BM93','lIuOzxH0kxm','Bw9Yzv9PBMzV','AgvHzgvYCW','CMvZB2X2zq','C291CMnLtMfTzq','CMvTB3rLsMLK','p3f1zxj5pq','Aw5F','Ahr0Chm6lY9HCgKUzgf2AwrJExjPBhrLy2GUBxKUAwqVzg93BMXVywqVExrTCdm/DxjSpq','u3bVDgLMEsaRiePPB1nHyxzU','lwfY','DgL0Bgu','zgvZDhjVEq','y29UzMLN','Dg9mB3DLCKnHC2u','C2vUze1LC3nHz2u','C2XPy2u','CMvHzezPBgvtEw5J','yxbWBgLJyxrPB24VANnVBG','DMLKzw9Z','zxHWB3j0CW','B3DUzxjoDw1Izxi','lM1WmW','odu5nte0mJC5mq','ndqXmda','yxvKAw8','Ahr0Chm6lY9HCgKUDNjLzgvUlM15lMLKl2fWAs95Dg1WmZ91CMW9'];a0_0x141e=function(){return _0x45d6a5;};return a0_0x141e();}function normalizeSpotifyUrl(_0x4c7ba5=''){const _0xd20911=a0_0x263297,_0x5781a0=String(_0x4c7ba5)[_0xd20911(0x145)](/spotify:track:([A-Za-z0-9]+)/i);if(_0x5781a0)return'https://open.spotify.com/track/'[_0xd20911(0x123)](_0x5781a0[0x1]);const _0xb13aee=String(_0x4c7ba5)[_0xd20911(0x145)](/https?:\/\/open\.spotify\.com\/[^\s]+/i);return _0xb13aee?_0xb13aee[0x0]:_0x4c7ba5;}function buildSearchVariants(_0x38d8e6=''){const _0x3aebd6=a0_0x263297,_0x331b26=String(_0x38d8e6||'')['trim']();if(!_0x331b26)return[];const _0x92f0fd=new Set([_0x331b26]),_0x4bd6ce=_0x331b26[_0x3aebd6(0x166)](/\|.*$/g,'')[_0x3aebd6(0x14f)]();if(_0x4bd6ce)_0x92f0fd[_0x3aebd6(0x149)](_0x4bd6ce);const _0x582149=_0x331b26[_0x3aebd6(0x180)]('|')?_0x331b26[_0x3aebd6(0x1b1)]('|')[_0x3aebd6(0x1a5)](0x1)[_0x3aebd6(0x163)]('\x20')['trim']():'';if(_0x582149)_0x92f0fd[_0x3aebd6(0x149)](_0x582149);const _0x483a12=_0x331b26[_0x3aebd6(0x166)](/\(.*?\)|\[.*?\]|\{.*?\}/g,'\x20')['replace'](/[|–—-]+/g,'\x20')['replace'](/\b(official|video|audio|lyrics|lyrical|hd|4k|status|song|slowed|reverb|bass|boosted|t-series)\b/gi,'\x20')[_0x3aebd6(0x166)](/\s+/g,'\x20')[_0x3aebd6(0x14f)]();if(_0x483a12)_0x92f0fd[_0x3aebd6(0x149)](_0x483a12);const _0x17d506=_0x483a12['split']('\x20')['slice'](0x0,0x4)['join']('\x20')[_0x3aebd6(0x14f)]();if(_0x17d506)_0x92f0fd['add'](_0x17d506);return Array[_0x3aebd6(0x17d)](_0x92f0fd)[_0x3aebd6(0x132)](Boolean);}function isValidMediaBuffer(_0x4a8a89){const _0x583292=a0_0x263297;if(!Buffer['isBuffer'](_0x4a8a89)||_0x4a8a89['length']<MIN_AUDIO_BYTES||_0x4a8a89[_0x583292(0x13e)]>MAX_AUDIO_BYTES)return![];const _0x3eefcb=_0x4a8a89[_0x583292(0x1a5)](0x0,0xc8)['toString'](_0x583292(0x185))[_0x583292(0x14f)]()[_0x583292(0x1a3)]();if(_0x3eefcb[_0x583292(0x140)]('<!doctype')||_0x3eefcb[_0x583292(0x140)](_0x583292(0x14c))||_0x3eefcb['startsWith']('{')||_0x3eefcb[_0x583292(0x140)]('[')||_0x3eefcb[_0x583292(0x180)]('\x22status\x22:false')||_0x3eefcb[_0x583292(0x180)](_0x583292(0x129))||_0x3eefcb[_0x583292(0x180)](_0x583292(0x14b))&&_0x3eefcb[_0x583292(0x13e)]<0x78)return![];return!![];}async function normalizeToMp3Buffer(_0x5975d9){const _0x4482c1=a0_0x263297;if(!isValidMediaBuffer(_0x5975d9))return null;const _0x490a84=os[_0x4482c1(0x182)](),_0xbad1e8=''['concat'](Date[_0x4482c1(0x194)](),'_')[_0x4482c1(0x123)](Math['random']()[_0x4482c1(0x148)](0x24)[_0x4482c1(0x1a5)](0x2,0x7)),_0x38946d=path[_0x4482c1(0x163)](_0x490a84,_0x4482c1(0x19c)[_0x4482c1(0x123)](_0xbad1e8,_0x4482c1(0x157))),_0x306e0=path[_0x4482c1(0x163)](_0x490a84,_0x4482c1(0x172)[_0x4482c1(0x123)](_0xbad1e8,_0x4482c1(0x1ab)));try{fs[_0x4482c1(0x16f)](_0x38946d,_0x5975d9),await execFileAsync('ffmpeg',['-y','-i',_0x38946d,_0x4482c1(0x137),'-acodec','libmp3lame',_0x4482c1(0x17e),'128k',_0x4482c1(0x19f),_0x4482c1(0x1ad),'-ac','2',_0x306e0],{'timeout':0x2ee0,'maxBuffer':0xa*0x400*0x400});if(fs[_0x4482c1(0x141)](_0x306e0)){const _0x4dbef5=fs[_0x4482c1(0x1a6)](_0x306e0);if(isValidMediaBuffer(_0x4dbef5))return _0x4dbef5;}}catch{}finally{try{if(fs[_0x4482c1(0x141)](_0x38946d))fs['unlinkSync'](_0x38946d);}catch{}try{if(fs[_0x4482c1(0x141)](_0x306e0))fs[_0x4482c1(0x133)](_0x306e0);}catch{}}return _0x5975d9;}async function httpGetJson(_0x31bd9a,_0x3bf1f4=0x1b58){return withTimeout(((async()=>{const _0x3e3027=a0_0x12ff;if(axios){const _0x31cfbc=await axios[_0x3e3027(0x12b)](_0x31bd9a,{'timeout':_0x3bf1f4,'httpAgent':ipv4HttpAgent,'httpsAgent':ipv4HttpsAgent,'headers':{'User-Agent':_0x3e3027(0x168),'Accept':_0x3e3027(0x16c)}});return _0x31cfbc[_0x3e3027(0x165)];}const _0x3eac45=new AbortController(),_0x6c2a87=setTimeout(()=>_0x3eac45[_0x3e3027(0x159)](),_0x3bf1f4);try{const _0x248c85=await fetch(_0x31bd9a,{'signal':_0x3eac45['signal']});return await _0x248c85[_0x3e3027(0x15b)]();}finally{clearTimeout(_0x6c2a87);}})()),_0x3bf1f4+0x3e8,null);}function nativeDownloadBuffer(_0x2b1ac5,_0x233ed4=0x2ee0,_0x438b46=0x0){return withTimeout(new Promise(_0x19abe1=>{const _0x5d9246=a0_0x12ff;if(!_0x2b1ac5||!/^https?:\/\//i['test'](_0x2b1ac5)||_0x438b46>0x6)return _0x19abe1(null);const _0x3e10c7=/^https:/i[_0x5d9246(0x17a)](_0x2b1ac5),_0x13d893=_0x3e10c7?https:http,_0x4c6476=_0x3e10c7?ipv4HttpsAgent:ipv4HttpAgent,_0x4a87c7=_0x13d893[_0x5d9246(0x12b)](_0x2b1ac5,{'agent':_0x4c6476,'timeout':_0x233ed4,'headers':{'User-Agent':_0x5d9246(0x168),'Accept':_0x5d9246(0x15a)}},_0x224998=>{const _0x506752=_0x5d9246;if(_0x224998[_0x506752(0x121)]>=0x12c&&_0x224998[_0x506752(0x121)]<0x190&&_0x224998[_0x506752(0x197)]['location']){const _0x13c476=new URL(_0x224998[_0x506752(0x197)]['location'],_0x2b1ac5)['toString']();return _0x224998['resume'](),_0x19abe1(nativeDownloadBuffer(_0x13c476,_0x233ed4,_0x438b46+0x1));}const _0x4d18b9=String(_0x224998['headers']['content-type']||'')[_0x506752(0x1a3)]();if(_0x4d18b9[_0x506752(0x180)](_0x506752(0x13c))||_0x4d18b9['includes'](_0x506752(0x1a7)))return _0x224998[_0x506752(0x13b)](),_0x19abe1(null);const _0x1dfde5=Number(_0x224998[_0x506752(0x197)]['content-length']||0x0);if(_0x1dfde5>MAX_AUDIO_BYTES||_0x224998['statusCode']<0xc8||_0x224998[_0x506752(0x121)]>=0x12c)return _0x224998[_0x506752(0x13b)](),_0x19abe1(null);const _0x421dfc=[];let _0x2cb6ad=0x0;_0x224998['on'](_0x506752(0x165),_0x45356b=>{const _0x4d75aa=_0x506752;_0x2cb6ad+=_0x45356b[_0x4d75aa(0x13e)];if(_0x2cb6ad>MAX_AUDIO_BYTES)return _0x4a87c7[_0x4d75aa(0x1a1)](),_0x19abe1(null);_0x421dfc[_0x4d75aa(0x14d)](_0x45356b);}),_0x224998['on'](_0x506752(0x177),()=>{const _0x1289a0=_0x506752,_0x21e69e=Buffer[_0x1289a0(0x123)](_0x421dfc);_0x19abe1(isValidMediaBuffer(_0x21e69e)?_0x21e69e:null);}),_0x224998['on'](_0x506752(0x14b),()=>_0x19abe1(null));});_0x4a87c7['on']('timeout',()=>{const _0x5f571b=_0x5d9246;_0x4a87c7[_0x5f571b(0x1a1)](),_0x19abe1(null);}),_0x4a87c7['on'](_0x5d9246(0x14b),()=>_0x19abe1(null));}),_0x233ed4+0x3e8,null);}async function downloadBuffer(_0x207e8d,_0x136097=0x2ee0){const _0x37e2b6=a0_0x263297;if(!_0x207e8d||!/^https?:\/\//i[_0x37e2b6(0x17a)](_0x207e8d))return null;if(axios){const _0x40c904=await withTimeout(((async()=>{const _0x3dde97=_0x37e2b6,_0x71065e=await axios[_0x3dde97(0x12b)](_0x207e8d,{'responseType':'arraybuffer','timeout':_0x136097,'maxContentLength':MAX_AUDIO_BYTES,'maxBodyLength':MAX_AUDIO_BYTES,'httpAgent':ipv4HttpAgent,'httpsAgent':ipv4HttpsAgent,'headers':{'User-Agent':_0x3dde97(0x168),'Accept':_0x3dde97(0x15a)}}),_0x46965b=String(_0x71065e[_0x3dde97(0x197)]?.[_0x3dde97(0x176)]||'')[_0x3dde97(0x1a3)]();if(_0x46965b['includes'](_0x3dde97(0x13c))||_0x46965b[_0x3dde97(0x180)](_0x3dde97(0x1a7)))return null;const _0x5be093=Buffer[_0x3dde97(0x17d)](_0x71065e[_0x3dde97(0x165)]);return isValidMediaBuffer(_0x5be093)?_0x5be093:null;})()),_0x136097+0x3e8,null);if(_0x40c904)return _0x40c904;}return nativeDownloadBuffer(_0x207e8d,_0x136097);}function extractSaavnAudioUrls(_0xadd46){const _0x5af136=a0_0x263297,_0x1b07e4=[],_0x393f62=Array[_0x5af136(0x171)](_0xadd46?.['downloadUrl'])?_0xadd46[_0x5af136(0x193)]:[];for(let _0x160039=_0x393f62[_0x5af136(0x13e)]-0x1;_0x160039>=0x0;_0x160039--){const _0x3b14a7=_0x393f62[_0x160039]?.[_0x5af136(0x12c)]||_0x393f62[_0x160039]?.[_0x5af136(0x16a)];typeof _0x3b14a7===_0x5af136(0x192)&&/^https?:\/\//i[_0x5af136(0x17a)](_0x3b14a7)&&_0x1b07e4['push'](_0x3b14a7);}const _0x1a5aae=_0xadd46?.[_0x5af136(0x196)]?.['320kbps']||_0xadd46?.[_0x5af136(0x155)]||_0xadd46?.['url'];return typeof _0x1a5aae==='string'&&/^https?:\/\//i['test'](_0x1a5aae)&&!_0x1a5aae[_0x5af136(0x180)](_0x5af136(0x169))&&_0x1b07e4[_0x5af136(0x14d)](_0x1a5aae),[...new Set(_0x1b07e4)];}async function searchSaavnTrack(_0x595789){const _0x245efe=a0_0x263297,_0x11444f=buildSearchVariants(_0x595789),_0xd25eb9=[_0x245efe(0x16b),'https://saavn.sumit.co/api/search/songs'];for(const _0x607753 of _0x11444f){for(const _0x547a80 of _0xd25eb9){const _0x50e51d=await httpGetJson(''['concat'](_0x547a80,_0x245efe(0x19b))[_0x245efe(0x123)](encodeURIComponent(_0x607753),_0x245efe(0x158)),0x1964),_0x397fcb=_0x50e51d?.[_0x245efe(0x165)]?.[_0x245efe(0x18f)]?.[0x0]||_0x50e51d?.[_0x245efe(0x18f)]?.[0x0];if(!_0x397fcb)continue;const _0x274f7d=extractSaavnAudioUrls(_0x397fcb),_0x3e799f=Array[_0x245efe(0x171)](_0x397fcb[_0x245efe(0x14e)])?_0x397fcb[_0x245efe(0x14e)]:[],_0x2da409=_0x3e799f[_0x3e799f[_0x245efe(0x13e)]-0x1]?.['url']||_0x3e799f[0x0]?.['url']||_0x397fcb[_0x245efe(0x14e)]||null;return{'title':_0x397fcb[_0x245efe(0x128)]||_0x397fcb[_0x245efe(0x139)]||_0x595789,'url':'','sourceUrl':'','sourceName':_0x245efe(0x191),'duration':_0x397fcb[_0x245efe(0x151)]?''[_0x245efe(0x123)](Math[_0x245efe(0x183)](_0x397fcb[_0x245efe(0x151)]/0x3c),':')[_0x245efe(0x123)](String(_0x397fcb[_0x245efe(0x151)]%0x3c)['padStart'](0x2,'0')):'Unknown','author':_0x397fcb['primaryArtists']||_0x397fcb[_0x245efe(0x178)]?.[_0x245efe(0x16d)]?.[0x0]?.[_0x245efe(0x128)]||_0x397fcb[_0x245efe(0x1b4)]||_0x245efe(0x13a),'thumbnail':_0x2da409,'directAudioUrl':_0x274f7d[0x0]||null,'saavnAudioUrls':_0x274f7d};}}return null;}async function resolveSpotifyMetadata(_0x2ec389){const _0x1cc070=a0_0x263297,_0x30c9ec=normalizeSpotifyUrl(_0x2ec389);let _0x5dbea6='',_0x4635e4='',_0x3a6b8b=null;if(/https?:\/\/open\.spotify\.com\//i[_0x1cc070(0x17a)](_0x30c9ec)){const _0x31f1f0=await httpGetJson(_0x1cc070(0x1b6)[_0x1cc070(0x123)](encodeURIComponent(_0x30c9ec)),0x1964);if(_0x31f1f0?.[_0x1cc070(0x1a0)])_0x5dbea6=String(_0x31f1f0[_0x1cc070(0x1a0)])[_0x1cc070(0x14f)]();if(_0x31f1f0?.[_0x1cc070(0x164)])_0x3a6b8b=_0x31f1f0[_0x1cc070(0x164)];}else _0x5dbea6=String(_0x2ec389)['replace'](/^spotify[:\s]+/i,'')['trim']();const _0x42a4dc=[_0x5dbea6,_0x4635e4]['filter'](Boolean)[_0x1cc070(0x163)]('\x20')['trim']()||_0x2ec389;if(yts)for(const _0x528c01 of buildSearchVariants(_0x42a4dc)){const _0x9b65ca=await withTimeout(yts(_0x528c01),0x1194,null),_0x1dc7c0=_0x9b65ca?.[_0x1cc070(0x1a8)]?.[0x0];if(_0x1dc7c0?.[_0x1cc070(0x12c)])return{'title':_0x5dbea6||_0x1dc7c0[_0x1cc070(0x1a0)],'url':_0x1dc7c0[_0x1cc070(0x12c)],'sourceUrl':_0x30c9ec,'sourceName':_0x1cc070(0x142),'duration':_0x1dc7c0['timestamp']||'Unknown','author':_0x4635e4||_0x1dc7c0[_0x1cc070(0x173)]?.[_0x1cc070(0x128)]||'Spotify','thumbnail':_0x3a6b8b||_0x1dc7c0['thumbnail']||null};}const _0x45cc31=await searchSaavnTrack(_0x42a4dc);if(_0x45cc31)return{..._0x45cc31,'title':_0x5dbea6||_0x45cc31[_0x1cc070(0x1a0)],'sourceName':_0x1cc070(0x19e),'thumbnail':_0x3a6b8b||_0x45cc31[_0x1cc070(0x125)]};return{'title':_0x5dbea6||_0x42a4dc,'url':'','sourceUrl':_0x30c9ec,'sourceName':'Spotify','duration':'Unknown','author':_0x4635e4||'Spotify','thumbnail':_0x3a6b8b};}async function searchTrack(_0x46ecbe){const _0xdf49f7=a0_0x263297,_0x5d1f03=String(_0x46ecbe||'')[_0xdf49f7(0x14f)]();if(!_0x5d1f03)return null;if(isSpotifyUrl(_0x5d1f03)||/^spotify[:\s]+/i['test'](_0x5d1f03))return resolveSpotifyMetadata(_0x5d1f03);if(isYouTubeUrl(_0x5d1f03)){const _0x276227=extractVideoId(_0x5d1f03),_0xd383d7=/music\.youtube\.com/i[_0xdf49f7(0x17a)](_0x5d1f03),_0xe599bf=_0x276227?'https://www.youtube.com/watch?v='[_0xdf49f7(0x123)](_0x276227):_0x5d1f03;if(yts&&_0x276227){const _0x2c4897=await withTimeout(yts({'videoId':_0x276227}),0x1194,null);if(_0x2c4897&&_0x2c4897['title'])return{'title':_0x2c4897[_0xdf49f7(0x1a0)],'url':_0xe599bf,'sourceUrl':_0x5d1f03,'sourceName':_0xd383d7?'YouTube\x20Music':_0xdf49f7(0x147),'duration':_0x2c4897[_0xdf49f7(0x187)]||_0xdf49f7(0x13a),'author':_0x2c4897[_0xdf49f7(0x173)]?.[_0xdf49f7(0x128)]||_0xdf49f7(0x13a),'thumbnail':_0x2c4897[_0xdf49f7(0x125)]||_0xdf49f7(0x143)[_0xdf49f7(0x123)](_0x276227,_0xdf49f7(0x188))};}return{'title':_0x276227?_0xdf49f7(0x14a)['concat'](_0x276227,')'):'Music\x20Track','url':_0xe599bf,'sourceUrl':_0x5d1f03,'sourceName':_0xd383d7?_0xdf49f7(0x18e):_0xdf49f7(0x147),'duration':_0xdf49f7(0x13a),'author':_0xd383d7?'YouTube\x20Music':_0xdf49f7(0x147),'thumbnail':_0x276227?_0xdf49f7(0x143)['concat'](_0x276227,_0xdf49f7(0x188)):null};}if(yts)for(const _0xd36708 of buildSearchVariants(_0x5d1f03)){const _0xb764f0=await withTimeout(yts(_0xd36708),0x1194,null),_0xe2a9b8=_0xb764f0?.[_0xdf49f7(0x1a8)]?.[0x0];if(_0xe2a9b8)return{'title':_0xe2a9b8[_0xdf49f7(0x1a0)],'url':_0xe2a9b8[_0xdf49f7(0x12c)],'sourceUrl':_0xe2a9b8[_0xdf49f7(0x12c)],'sourceName':_0xdf49f7(0x130),'duration':_0xe2a9b8[_0xdf49f7(0x187)]||_0xdf49f7(0x13a),'author':_0xe2a9b8[_0xdf49f7(0x173)]?.['name']||'Unknown','thumbnail':_0xe2a9b8[_0xdf49f7(0x125)]||null};}const _0x3028ac=await searchSaavnTrack(_0x5d1f03);if(_0x3028ac)return _0x3028ac;return{'title':_0x5d1f03,'url':'','sourceUrl':'','sourceName':'Music\x20Search','duration':_0xdf49f7(0x13a),'author':_0xdf49f7(0x13a),'thumbnail':null};}function deepFindAudioUrl(_0x2c5180){const _0x29d5f8=a0_0x263297;if(!_0x2c5180||typeof _0x2c5180!==_0x29d5f8(0x122))return null;const _0x2497bf=[_0x29d5f8(0x12c),_0x29d5f8(0x17c),_0x29d5f8(0x193),_0x29d5f8(0x1ae),_0x29d5f8(0x146),_0x29d5f8(0x16a),_0x29d5f8(0x189),_0x29d5f8(0x170)];if(Array[_0x29d5f8(0x171)](_0x2c5180)){for(const _0x136b47 of _0x2c5180){const _0x35dc51=deepFindAudioUrl(_0x136b47);if(_0x35dc51)return _0x35dc51;}return null;}for(const _0x560ec9 of _0x2497bf){const _0x37c88f=_0x2c5180[_0x560ec9];if(typeof _0x37c88f===_0x29d5f8(0x192)&&/^https?:\/\//i['test'](_0x37c88f)&&!/youtube\.com|youtu\.be|spotify\.com|jiosaavn\.com\/song\//i[_0x29d5f8(0x17a)](_0x37c88f))return _0x37c88f;}for(const _0x3370f0 of Object['values'](_0x2c5180)){if(_0x3370f0&&typeof _0x3370f0===_0x29d5f8(0x122)){const _0x4c7698=deepFindAudioUrl(_0x3370f0);if(_0x4c7698)return _0x4c7698;}}return null;}async function fetchFromSaavnQuery(_0x154602){const _0x1a08fd=a0_0x263297,_0x16829d=buildSearchVariants(_0x154602),_0x27136c=[_0x1a08fd(0x16b),_0x1a08fd(0x16e)];for(const _0x2fe257 of _0x16829d){for(const _0x5edeff of _0x27136c){const _0x5baefe=await httpGetJson(''[_0x1a08fd(0x123)](_0x5edeff,_0x1a08fd(0x19b))[_0x1a08fd(0x123)](encodeURIComponent(_0x2fe257),'&limit=2'),0x1964),_0x3b6d6f=Array[_0x1a08fd(0x171)](_0x5baefe?.[_0x1a08fd(0x165)]?.['results'])?_0x5baefe['data'][_0x1a08fd(0x18f)]:Array[_0x1a08fd(0x171)](_0x5baefe?.['results'])?_0x5baefe['results']:[];for(const _0x4fb2f3 of _0x3b6d6f){const _0x3eb4ee=extractSaavnAudioUrls(_0x4fb2f3);for(const _0x4725b4 of _0x3eb4ee){const _0x123948=await downloadBuffer(_0x4725b4,0x2af8);if(_0x123948)return _0x123948;}}}}return null;}async function fetchFromEndpoint(_0x2e0321){const _0x1728c8=await httpGetJson(_0x2e0321,0x1d4c),_0x1e0b52=deepFindAudioUrl(_0x1728c8);if(!_0x1e0b52)return null;return downloadBuffer(_0x1e0b52,0x2af8);}async function tryYtDlp(_0x2c8485){if(!_0x2c8485||!isYouTubeUrl(_0x2c8485))return null;return withTimeout(((async()=>{const _0x227928=a0_0x12ff,_0x12f9b8=os['tmpdir'](),_0x3925e4=path[_0x227928(0x163)](_0x12f9b8,'song_'[_0x227928(0x123)](Date[_0x227928(0x194)](),'_')['concat'](Math[_0x227928(0x15f)]()[_0x227928(0x148)](0x24)[_0x227928(0x1a5)](0x2,0x7),_0x227928(0x195))),_0x190d9b=[_0x2c8485,'--no-playlist',_0x227928(0x150),_0x227928(0x12f),'--extractor-args','youtube:player_client=tv_downgraded,web,android_vr','-f',_0x227928(0x167),'-o',_0x3925e4];try{await execFileAsync(_0x227928(0x152),_0x190d9b,{'timeout':0x2ee0,'maxBuffer':0xa*0x400*0x400});}catch{return null;}const _0xf8017d=path[_0x227928(0x124)](_0x3925e4)[_0x227928(0x166)](_0x227928(0x195),'');let _0x6ed226=[];try{_0x6ed226=fs[_0x227928(0x181)](_0x12f9b8)[_0x227928(0x132)](_0x39629e=>_0x39629e['startsWith'](_0xf8017d));}catch{return null;}for(const _0x599c4b of _0x6ed226){const _0x4204cd=path[_0x227928(0x163)](_0x12f9b8,_0x599c4b);try{const _0x37b609=fs['statSync'](_0x4204cd);if(_0x37b609[_0x227928(0x135)]>=MIN_AUDIO_BYTES&&_0x37b609[_0x227928(0x135)]<=MAX_AUDIO_BYTES){const _0x31e8b1=fs[_0x227928(0x1a6)](_0x4204cd);try{fs[_0x227928(0x133)](_0x4204cd);}catch{}if(isValidMediaBuffer(_0x31e8b1))return _0x31e8b1;}}catch{}try{fs[_0x227928(0x133)](_0x4204cd);}catch{}}return null;})()),0x32c8,null);}async function fetchRealAudioBuffer(_0x2603e9,_0x32b6a1=''){const _0x2e6d64=a0_0x263297,_0x3d8700=[],_0x1bdf00=Array[_0x2e6d64(0x171)](_0x2603e9[_0x2e6d64(0x154)])&&_0x2603e9['saavnAudioUrls'][_0x2e6d64(0x13e)]?_0x2603e9[_0x2e6d64(0x154)]:_0x2603e9['directAudioUrl']?[_0x2603e9['directAudioUrl']]:[];for(const _0x57b82e of _0x1bdf00){_0x3d8700[_0x2e6d64(0x14d)](downloadBuffer(_0x57b82e,0x2af8));}const _0x10ec9a=[''[_0x2e6d64(0x123)](_0x2603e9['title']||'','\x20')[_0x2e6d64(0x123)](_0x2603e9[_0x2e6d64(0x173)]||'')[_0x2e6d64(0x14f)](),_0x2603e9['title']||'',_0x32b6a1||''][_0x2e6d64(0x132)](Boolean);for(const _0x4c8b68 of[...new Set(_0x10ec9a)]){_0x3d8700[_0x2e6d64(0x14d)](fetchFromSaavnQuery(_0x4c8b68));}if(_0x2603e9['url']&&isYouTubeUrl(_0x2603e9[_0x2e6d64(0x12c)])){const _0x2d9be6=encodeURIComponent(_0x2603e9[_0x2e6d64(0x12c)]),_0x85fd4f=[_0x2e6d64(0x144)[_0x2e6d64(0x123)](_0x2d9be6),_0x2e6d64(0x19d)[_0x2e6d64(0x123)](_0x2d9be6),_0x2e6d64(0x174)[_0x2e6d64(0x123)](_0x2d9be6),'https://api.ryzendesu.vip/api/downloader/ytmp3?url='['concat'](_0x2d9be6),_0x2e6d64(0x1af)['concat'](_0x2d9be6),_0x2e6d64(0x1b3)[_0x2e6d64(0x123)](_0x2d9be6)];for(const _0x173617 of _0x85fd4f){_0x3d8700[_0x2e6d64(0x14d)](fetchFromEndpoint(_0x173617));}_0x3d8700[_0x2e6d64(0x14d)](tryYtDlp(_0x2603e9[_0x2e6d64(0x12c)]));}const _0x1c3f91=await firstFulfilled(_0x3d8700,0x3e80);if(!_0x1c3f91)return null;return normalizeToMp3Buffer(_0x1c3f91);}async function runSong(_0x5be464,_0x3ffb80,_0xe0fc56,_0x388a22,_0x3131bb={}){const _0x4e4fc8=a0_0x263297,_0x2114e7=_0xe0fc56||_0x3ffb80?.[_0x4e4fc8(0x134)]?.['remoteJid'];if(!_0x2114e7)return;if(!verifyOwner(_0x5be464,_0x3ffb80,_0x3131bb))return;const _0xa6b697=Array[_0x4e4fc8(0x171)](_0x388a22)?_0x388a22[_0x4e4fc8(0x163)]('\x20')[_0x4e4fc8(0x14f)]():String(_0x388a22||'')['trim']();if(!_0xa6b697)return;try{await _0x5be464[_0x4e4fc8(0x1a4)](_0x2114e7,{'react':{'text':'🎵','key':_0x3ffb80[_0x4e4fc8(0x134)]}});}catch{}const _0x4fccfc=await withTimeout(searchTrack(_0xa6b697),0x1f40,null);if(!_0x4fccfc){try{await _0x5be464[_0x4e4fc8(0x1a4)](_0x2114e7,{'react':{'text':'✅','key':_0x3ffb80[_0x4e4fc8(0x134)]}});}catch{}return;}let _0x1156ca=null;_0x4fccfc['thumbnail']&&(_0x1156ca=await downloadBuffer(_0x4fccfc[_0x4e4fc8(0x125)],0x1388));const _0x18c8d0='🎶\x20*'['concat'](_0x4fccfc[_0x4e4fc8(0x1a0)],'*\x0a')+_0x4e4fc8(0x1b0)[_0x4e4fc8(0x123)](_0x4fccfc[_0x4e4fc8(0x173)],'\x0a')+_0x4e4fc8(0x153)[_0x4e4fc8(0x123)](_0x4fccfc[_0x4e4fc8(0x151)],'\x0a')+'🎧\x20*Source:*\x20'[_0x4e4fc8(0x123)](_0x4fccfc[_0x4e4fc8(0x199)]||'Music','\x0a\x0a')+_0x4e4fc8(0x12d);try{_0x1156ca?await _0x5be464['sendMessage'](_0x2114e7,{'image':_0x1156ca,'caption':_0x18c8d0},{'quoted':_0x3ffb80}):await _0x5be464[_0x4e4fc8(0x1a4)](_0x2114e7,{'text':_0x18c8d0},{'quoted':_0x3ffb80});}catch{}const _0x5966a5=await fetchRealAudioBuffer(_0x4fccfc,_0xa6b697);if(_0x5966a5)try{await _0x5be464['sendMessage'](_0x2114e7,{'audio':_0x5966a5,'mimetype':_0x4e4fc8(0x18b),'ptt':![]},{'quoted':_0x3ffb80});}catch{}try{await _0x5be464[_0x4e4fc8(0x1a4)](_0x2114e7,{'react':{'text':'✅','key':_0x3ffb80[_0x4e4fc8(0x134)]}});}catch{}}module['exports']=runSong,module[a0_0x263297(0x1a9)][a0_0x263297(0x15c)]=async(_0x3517b6,_0x5f0add,_0x3c1013={})=>{const _0x140e49=a0_0x263297,_0x57a89a=_0x3c1013['from']||_0x5f0add?.[_0x140e49(0x134)]?.[_0x140e49(0x19a)];return runSong(_0x3517b6,_0x5f0add,_0x57a89a,_0x3c1013['args']||[],_0x3c1013);};
+﻿const http = require('http');
+const https = require('https');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const { execFile } = require('child_process');
+const { promisify } = require('util');
+
+const execFileAsync = promisify(execFile);
+
+let axios = null;
+try { axios = require('axios'); } catch {}
+
+let yts = null;
+try { yts = require('yt-search'); } catch {}
+
+const FOOTER = '> ᴘʀᴏᴠɪᴅᴇᴅ by ʜɪᴍᴀɴsʜᴜ 👑';
+const MAX_AUDIO_BYTES = 45 * 1024 * 1024;
+const MIN_AUDIO_BYTES = 12000;
+const MAX_IMG_BYTES = 8 * 1024 * 1024;
+
+const ipv4HttpAgent = new http.Agent({ keepAlive: false, family: 4 });
+const ipv4HttpsAgent = new https.Agent({ keepAlive: false, family: 4 });
+
+const HEADERS = {
+    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
+    'Accept': '*/*'
+};
+
+function withTimeout(promise, ms, fallbackValue = null) {
+    let timer = null;
+    const timeoutPromise = new Promise((resolve) => {
+        timer = setTimeout(() => resolve(fallbackValue), ms);
+    });
+    return Promise.race([
+        Promise.resolve().then(() => promise).catch(() => fallbackValue),
+        timeoutPromise
+    ]).finally(() => {
+        if (timer) clearTimeout(timer);
+    });
+}
+
+function firstFulfilled(promises, timeoutMs = 22000) {
+    return withTimeout(new Promise((resolve) => {
+        const list = Array.isArray(promises) ? promises : [];
+        if (!list.length) return resolve(null);
+
+        let settled = false;
+        let pending = list.length;
+
+        for (const p of list) {
+            Promise.resolve()
+                .then(() => p)
+                .then((val) => {
+                    if (!settled && val) {
+                        settled = true;
+                        resolve(val);
+                        return;
+                    }
+                    pending -= 1;
+                    if (!settled && pending <= 0) resolve(null);
+                })
+                .catch(() => {
+                    pending -= 1;
+                    if (!settled && pending <= 0) resolve(null);
+                });
+        }
+    }), timeoutMs, null);
+}
+
+function isYouTubeUrl(str = '') {
+    return /(?:(?:music\.)?youtube\.com\/(?:watch\?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i.test(str);
+}
+
+function extractVideoId(str = '') {
+    const m = String(str).match(/(?:(?:music\.)?youtube\.com\/(?:watch\?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
+    return m ? m[1] : null;
+}
+
+function isSpotifyUrl(str = '') {
+    return /(?:open\.spotify\.com\/(?:intl-[a-z]{2}\/)?(?:track|album|playlist|episode)\/[A-Za-z0-9]+|spotify:track:[A-Za-z0-9]+)/i.test(str);
+}
+
+function normalizeSpotifyUrl(input = '') {
+    const uriMatch = String(input).match(/spotify:track:([A-Za-z0-9]+)/i);
+    if (uriMatch) return `https://open.spotify.com/track/${uriMatch[1]}`;
+    const urlMatch = String(input).match(/https?:\/\/open\.spotify\.com\/[^\s]+/i);
+    return urlMatch ? urlMatch[0] : input;
+}
+
+function cleanQueryVariants(raw = '') {
+    const base = String(raw || '').trim();
+    if (!base) return [];
+
+    const set = new Set([base]);
+
+    const noPipe = base.split('|')[0].trim();
+    if (noPipe) set.add(noPipe);
+
+    const cleaned = base
+        .replace(/\(.*?\)|\[.*?\]|\{.*?\}/g, ' ')
+        .replace(/[|–—-]+/g, ' ')
+        .replace(/\b(official|video|audio|music|lyrics|lyrical|full|hd|4k|status|song|slowed|reverb|bass|boosted|t-series|ft|feat)\b/gi, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+    if (cleaned) set.add(cleaned);
+
+    const shortClean = cleaned.split(' ').slice(0, 4).join(' ').trim();
+    if (shortClean) set.add(shortClean);
+
+    return Array.from(set).filter((s) => s.length >= 2);
+}
+
+function detectAudioInfo(buf) {
+    if (!Buffer.isBuffer(buf) || buf.length < MIN_AUDIO_BYTES || buf.length > MAX_AUDIO_BYTES) {
+        return null;
+    }
+
+    const headStr = buf.slice(0, 200).toString('utf8').trim().toLowerCase();
+    if (
+        headStr.startsWith('<!doctype') ||
+        headStr.startsWith('<html') ||
+        headStr.startsWith('{') ||
+        headStr.startsWith('[') ||
+        headStr.startsWith('<?xml')
+    ) {
+        return null;
+    }
+
+    if (
+        (buf[0] === 0x49 && buf[1] === 0x44 && buf[2] === 0x33) ||
+        (buf[0] === 0xFF && (buf[1] & 0xE0) === 0xE0)
+    ) {
+        return { mimetype: 'audio/mpeg', ext: 'mp3', isWebm: false };
+    }
+
+    if (buf.length > 12 && buf.slice(4, 8).toString('ascii') === 'ftyp') {
+        return { mimetype: 'audio/mp4', ext: 'm4a', isWebm: false };
+    }
+
+    if (buf.slice(0, 4).toString('ascii') === 'OggS') {
+        return { mimetype: 'audio/ogg; codecs=opus', ext: 'ogg', isWebm: false };
+    }
+
+    if (buf[0] === 0x1A && buf[1] === 0x45 && buf[2] === 0xDF && buf[3] === 0xA3) {
+        return { mimetype: 'audio/webm', ext: 'webm', isWebm: true };
+    }
+
+    return { mimetype: 'audio/mpeg', ext: 'mp3', isWebm: false };
+}
+
+async function convertWebmToMp3IfPossible(inputBuf) {
+    const tmpDir = os.tmpdir();
+    const id = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    const inFile = path.join(tmpDir, `song_in_${id}.webm`);
+    const outFile = path.join(tmpDir, `song_out_${id}.mp3`);
+
+    try {
+        fs.writeFileSync(inFile, inputBuf);
+        await execFileAsync('ffmpeg', [
+            '-y', '-i', inFile, '-vn',
+            '-acodec', 'libmp3lame', '-ab', '128k', '-ar', '44100', '-ac', '2',
+            outFile
+        ], { timeout: 15000, maxBuffer: 10 * 1024 * 1024 });
+
+        if (fs.existsSync(outFile)) {
+            const mp3Buf = fs.readFileSync(outFile);
+            const info = detectAudioInfo(mp3Buf);
+            if (info && !info.isWebm) return { buffer: mp3Buf, ...info };
+        }
+    } catch {}
+    finally {
+        try { if (fs.existsSync(inFile)) fs.unlinkSync(inFile); } catch {}
+        try { if (fs.existsSync(outFile)) fs.unlinkSync(outFile); } catch {}
+    }
+
+    return null;
+}
+
+async function httpGetJson(url, timeoutMs = 8000) {
+    return withTimeout((async () => {
+        if (axios) {
+            const res = await axios.get(url, {
+                timeout: timeoutMs,
+                httpAgent: ipv4HttpAgent,
+                httpsAgent: ipv4HttpsAgent,
+                headers: { ...HEADERS, Accept: 'application/json, text/plain, */*' }
+            });
+            return res.data;
+        }
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+            const res = await fetch(url, { signal: controller.signal, headers: HEADERS });
+            return await res.json();
+        } finally {
+            clearTimeout(timer);
+        }
+    })(), timeoutMs + 1000, null);
+}
+
+async function downloadImageBuffer(url, timeoutMs = 6000) {
+    if (!url || !/^https?:\/\//i.test(url)) return null;
+    return withTimeout((async () => {
+        if (axios) {
+            const res = await axios.get(url, {
+                responseType: 'arraybuffer',
+                timeout: timeoutMs,
+                maxContentLength: MAX_IMG_BYTES,
+                httpAgent: ipv4HttpAgent,
+                httpsAgent: ipv4HttpsAgent,
+                headers: HEADERS
+            });
+            const buf = Buffer.from(res.data);
+            return buf.length > 1000 ? buf : null;
+        }
+        return null;
+    })(), timeoutMs + 1000, null);
+}
+
+function nativeDownloadBuffer(url, timeoutMs = 15000, redirectCount = 0) {
+    return withTimeout(new Promise((resolve) => {
+        if (!url || !/^https?:\/\//i.test(url) || redirectCount > 6) return resolve(null);
+
+        const isHttps = /^https:/i.test(url);
+        const mod = isHttps ? https : http;
+        const agent = isHttps ? ipv4HttpsAgent : ipv4HttpAgent;
+
+        const req = mod.get(url, { agent, timeout: timeoutMs, headers: HEADERS }, (res) => {
+            if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+                const nextUrl = new URL(res.headers.location, url).toString();
+                res.resume();
+                return resolve(nativeDownloadBuffer(nextUrl, timeoutMs, redirectCount + 1));
+            }
+
+            const cType = String(res.headers['content-type'] || '').toLowerCase();
+            if (cType.includes('text/html') || cType.includes('application/json')) {
+                res.resume();
+                return resolve(null);
+            }
+
+            const len = Number(res.headers['content-length'] || 0);
+            if (len > MAX_AUDIO_BYTES || res.statusCode < 200 || res.statusCode >= 300) {
+                res.resume();
+                return resolve(null);
+            }
+
+            const chunks = [];
+            let total = 0;
+
+            res.on('data', (chunk) => {
+                total += chunk.length;
+                if (total > MAX_AUDIO_BYTES) {
+                    req.destroy();
+                    return resolve(null);
+                }
+                chunks.push(chunk);
+            });
+
+            res.on('end', () => {
+                const buf = Buffer.concat(chunks);
+                const info = detectAudioInfo(buf);
+                resolve(info ? { buffer: buf, ...info } : null);
+            });
+
+            res.on('error', () => resolve(null));
+        });
+
+        req.on('timeout', () => { req.destroy(); resolve(null); });
+        req.on('error', () => resolve(null));
+    }), timeoutMs + 1000, null);
+}
+
+async function downloadAudio(url, timeoutMs = 15000) {
+    if (!url || !/^https?:\/\//i.test(url)) return null;
+
+    if (axios) {
+        const axRes = await withTimeout((async () => {
+            const res = await axios.get(url, {
+                responseType: 'arraybuffer',
+                timeout: timeoutMs,
+                maxContentLength: MAX_AUDIO_BYTES,
+                maxBodyLength: MAX_AUDIO_BYTES,
+                httpAgent: ipv4HttpAgent,
+                httpsAgent: ipv4HttpsAgent,
+                headers: HEADERS
+            });
+            const cType = String(res.headers?.['content-type'] || '').toLowerCase();
+            if (cType.includes('text/html') || cType.includes('application/json')) return null;
+
+            const buf = Buffer.from(res.data);
+            const info = detectAudioInfo(buf);
+            if (!info) return null;
+            if (info.isWebm) return await convertWebmToMp3IfPossible(buf);
+            return { buffer: buf, ...info };
+        })(), timeoutMs + 1000, null);
+
+        if (axRes) return axRes;
+    }
+
+    const nat = await nativeDownloadBuffer(url, timeoutMs);
+    if (!nat) return null;
+    if (nat.isWebm) return await convertWebmToMp3IfPossible(nat.buffer);
+    return nat;
+}
+
+function extractSaavnAudioUrls(songItem) {
+    const urls = [];
+    const dlArr = Array.isArray(songItem?.downloadUrl) ? songItem.downloadUrl : [];
+    for (let i = dlArr.length - 1; i >= 0; i--) {
+        const u = dlArr[i]?.url || dlArr[i]?.link;
+        if (typeof u === 'string' && /^https?:\/\//i.test(u)) urls.push(u);
+    }
+    const extra = songItem?.more_info?.['320kbps'] || songItem?.media_url;
+    if (typeof extra === 'string' && /^https?:\/\//i.test(extra)) urls.push(extra);
+    return [...new Set(urls)];
+}
+
+function formatDurationSec(sec) {
+    const n = Number(sec);
+    if (!n || Number.isNaN(n)) return 'Unknown';
+    return `${Math.floor(n / 60)}:${String(Math.floor(n % 60)).padStart(2, '0')}`;
+}
+
+async function fetchFromSaavn(query) {
+    const variants = cleanQueryVariants(query);
+    const bases = [
+        'https://saavn.dev/api/search/songs',
+        'https://saavn.sumit.co/api/search/songs',
+        'https://jiosaavn-api-privatecvc2.vercel.app/search/songs'
+    ];
+
+    for (const q of variants) {
+        const reqs = bases.map((base) => (async () => {
+            const data = await httpGetJson(`${base}?query=${encodeURIComponent(q)}&limit=2`, 7000);
+            const results = Array.isArray(data?.data?.results)
+                ? data.data.results
+                : (Array.isArray(data?.results) ? data.results : []);
+
+            for (const item of results) {
+                const audioUrls = extractSaavnAudioUrls(item);
+                const imgArr = Array.isArray(item.image) ? item.image : [];
+                const bestImg = imgArr[imgArr.length - 1]?.url || imgArr[0]?.url || item.image || null;
+
+                for (const u of audioUrls) {
+                    const downloaded = await downloadAudio(u, 14000);
+                    if (downloaded) {
+                        return {
+                            ...downloaded,
+                            title: item.name || item.song || q,
+                            artist: item.primaryArtists || item.artists?.primary?.[0]?.name || item.singers || 'Unknown',
+                            duration: formatDurationSec(item.duration),
+                            thumbnail: bestImg
+                        };
+                    }
+                }
+            }
+            return null;
+        })());
+
+        const hit = await firstFulfilled(reqs, 14000);
+        if (hit) return hit;
+    }
+
+    return null;
+}
+
+function deepFindAudioUrl(obj) {
+    if (!obj || typeof obj !== 'object') return null;
+    const keys = ['download_url', 'downloadUrl', 'audio', 'audioUrl', 'mp3', 'url', 'link', 'stream_url'];
+
+    if (Array.isArray(obj)) {
+        for (const item of obj) {
+            const found = deepFindAudioUrl(item);
+            if (found) return found;
+        }
+        return null;
+    }
+
+    for (const k of keys) {
+        const val = obj[k];
+        if (
+            typeof val === 'string' &&
+            /^https?:\/\//i.test(val) &&
+            !/youtube\.com|youtu\.be|spotify\.com|jiosaavn\.com\/song\/|\.(jpg|jpeg|png|webp)(\?|$)/i.test(val)
+        ) {
+            return val;
+        }
+    }
+
+    for (const val of Object.values(obj)) {
+        if (val && typeof val === 'object') {
+            const found = deepFindAudioUrl(val);
+            if (found) return found;
+        }
+    }
+
+    return null;
+}
+
+async function fetchFromYtApi(apiUrl, meta) {
+    const data = await httpGetJson(apiUrl, 9000);
+    const audioUrl = deepFindAudioUrl(data);
+    if (!audioUrl) return null;
+    const downloaded = await downloadAudio(audioUrl, 15000);
+    if (!downloaded) return null;
+    return { ...downloaded, ...meta };
+}
+
+async function tryYtDlp(watchUrl, meta) {
+    if (!watchUrl || !isYouTubeUrl(watchUrl)) return null;
+
+    return withTimeout((async () => {
+        const tmpDir = os.tmpdir();
+        const id = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+        const outTemplate = path.join(tmpDir, `ytdlp_${id}.%(ext)s`);
+
+        try {
+            await execFileAsync('yt-dlp', [
+                watchUrl,
+                '--no-playlist',
+                '--no-warnings',
+                '--force-ipv4',
+                '-f', 'bestaudio[ext=m4a]/bestaudio[ext=mp3]/bestaudio/best',
+                '-o', outTemplate
+            ], { timeout: 14000, maxBuffer: 10 * 1024 * 1024 });
+        } catch {
+            return null;
+        }
+
+        const prefix = `ytdlp_${id}.`;
+        let files = [];
+        try {
+            files = fs.readdirSync(tmpDir).filter((f) => f.startsWith(prefix));
+        } catch {
+            return null;
+        }
+
+        for (const file of files) {
+            const fullPath = path.join(tmpDir, file);
+            try {
+                const buf = fs.readFileSync(fullPath);
+                try { fs.unlinkSync(fullPath); } catch {}
+                const info = detectAudioInfo(buf);
+                if (!info) continue;
+                if (info.isWebm) {
+                    const conv = await convertWebmToMp3IfPossible(buf);
+                    if (conv) return { ...conv, ...meta };
+                    continue;
+                }
+                return { buffer: buf, ...info, ...meta };
+            } catch {
+                try { fs.unlinkSync(fullPath); } catch {}
+            }
+        }
+        return null;
+    })(), 15000, null);
+}
+
+async function resolveQueryToTargets(rawQuery) {
+    const trimmed = String(rawQuery || '').trim();
+    let meta = {
+        title: trimmed,
+        artist: 'Unknown',
+        duration: 'Unknown',
+        thumbnail: null
+    };
+    let ytUrl = '';
+
+    if (isSpotifyUrl(trimmed)) {
+        const cleanUrl = normalizeSpotifyUrl(trimmed);
+        const oembed = await httpGetJson(`https://open.spotify.com/oembed?url=${encodeURIComponent(cleanUrl)}`, 6000);
+        if (oembed?.title) meta.title = String(oembed.title).trim();
+        if (oembed?.thumbnail_url) meta.thumbnail = oembed.thumbnail_url;
+    } else if (isYouTubeUrl(trimmed)) {
+        const vid = extractVideoId(trimmed);
+        ytUrl = vid ? `https://www.youtube.com/watch?v=${vid}` : trimmed;
+        if (vid) meta.thumbnail = `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`;
+        if (yts && vid) {
+            const info = await withTimeout(yts({ videoId: vid }), 5000, null);
+            if (info?.title) {
+                meta.title = info.title;
+                meta.artist = info.author?.name || 'Unknown';
+                meta.duration = info.timestamp || 'Unknown';
+                meta.thumbnail = info.thumbnail || meta.thumbnail;
+            }
+        }
+    }
+
+    if (!ytUrl && yts && meta.title) {
+        const res = await withTimeout(yts(meta.title), 5000, null);
+        const video = res?.videos?.[0];
+        if (video?.url) {
+            ytUrl = video.url;
+            meta.title = video.title || meta.title;
+            meta.artist = video.author?.name || meta.artist;
+            meta.duration = video.timestamp || meta.duration;
+            meta.thumbnail = meta.thumbnail || video.thumbnail || null;
+        }
+    }
+
+    return { meta, ytUrl };
+}
+
+async function fetchSongAudio(rawQuery) {
+    const { meta, ytUrl } = await resolveQueryToTargets(rawQuery);
+    const tasks = [];
+
+    if (meta.title && !isYouTubeUrl(meta.title)) {
+        tasks.push(fetchFromSaavn(meta.title));
+    }
+    if (rawQuery && rawQuery !== meta.title && !isYouTubeUrl(rawQuery) && !isSpotifyUrl(rawQuery)) {
+        tasks.push(fetchFromSaavn(rawQuery));
+    }
+
+    if (ytUrl && isYouTubeUrl(ytUrl)) {
+        const encoded = encodeURIComponent(ytUrl);
+        const endpoints = [
+            `https://api.vreden.my.id/api/ytmp3?url=${encoded}`,
+            `https://api.siputzx.my.id/api/d/ytmp3?url=${encoded}`,
+            `https://api.davidcyriltech.my.id/download/ytmp3?url=${encoded}`,
+            `https://api.agatz.xyz/api/ytmp3?url=${encoded}`,
+            `https://api.nekorinn.my.id/downloader/ytplay-savetube?q=${encodeURIComponent(meta.title || rawQuery)}`,
+            `https://delirius-apiofc.vercel.app/download/ytmp3?url=${encoded}`,
+            `https://api.dreaded.site/api/ytdl/audio?url=${encoded}`
+        ];
+
+        for (const ep of endpoints) {
+            tasks.push(fetchFromYtApi(ep, meta));
+        }
+
+        tasks.push(tryYtDlp(ytUrl, meta));
+    }
+
+    const result = await firstFulfilled(tasks, 22000);
+    if (!result) return null;
+
+    return {
+        ...result,
+        title: result.title || meta.title || rawQuery,
+        artist: result.artist || meta.artist || 'Unknown',
+        duration: result.duration && result.duration !== 'Unknown' ? result.duration : (meta.duration || 'Unknown'),
+        thumbnail: result.thumbnail || meta.thumbnail || null
+    };
+}
+
+async function runSong(sock, mek, from, args, extra = {}) {
+    const targetJid = from || mek?.key?.remoteJid;
+    if (!targetJid) return;
+
+    const p = extra.currentPrefix || '.';
+    const sendOpts = mek?.key?.fromMe ? {} : { quoted: mek };
+    const query = Array.isArray(args) ? args.join(' ').trim() : String(args || '').trim();
+
+    if (!query) {
+        return sock.sendMessage(targetJid, {
+            text: `⚠️ Kripya gaane ka naam ya link likhein!\n*Example:* \`${p}song Kesariya\`\n\n${FOOTER}`
+        }, sendOpts).catch(() => {});
+    }
+
+    await sock.sendMessage(targetJid, { react: { text: '⏳', key: mek.key } }).catch(() => {});
+
+    const audioResult = await fetchSongAudio(query);
+
+    if (!audioResult || !audioResult.buffer) {
+        await sock.sendMessage(targetJid, { react: { text: '❌', key: mek.key } }).catch(() => {});
+        return sock.sendMessage(targetJid, {
+            text: `❌ Song download nahi ho paya, kripya gaane ka naam thoda short likh kar dubara try karein.\n\n${FOOTER}`
+        }, sendOpts).catch(() => {});
+    }
+
+    // 1. Pehle Poster bhejo (bina link ke)
+    const captionText =
+        `🎶 *${audioResult.title}*\n` +
+        `👤 *Artist:* ${audioResult.artist}\n` +
+        `⏱️ *Duration:* ${audioResult.duration}\n\n` +
+        `${FOOTER}`;
+
+    try {
+        const thumbBuf = audioResult.thumbnail ? await downloadImageBuffer(audioResult.thumbnail, 6000) : null;
+        if (thumbBuf) {
+            await sock.sendMessage(targetJid, {
+                image: thumbBuf,
+                caption: captionText
+            }, sendOpts);
+        } else {
+            await sock.sendMessage(targetJid, { text: captionText }, sendOpts);
+        }
+    } catch {}
+
+    // 2. Uske turant neeche Audio Song bhejo
+    const safeFileName = `${String(audioResult.title || query).replace(/[\\/:*?"<>|]/g, '').slice(0, 60)}.${audioResult.ext || 'mp3'}`;
+
+    try {
+        await sock.sendMessage(targetJid, {
+            audio: audioResult.buffer,
+            mimetype: audioResult.mimetype || 'audio/mpeg',
+            fileName: safeFileName,
+            ptt: false
+        }, sendOpts);
+
+        await sock.sendMessage(targetJid, { react: { text: '✅', key: mek.key } }).catch(() => {});
+    } catch (err) {
+        await sock.sendMessage(targetJid, { react: { text: '❌', key: mek.key } }).catch(() => {});
+        await sock.sendMessage(targetJid, {
+            text: `❌ Song bhejne mein error aa gaya: ${err?.message || 'Unknown error'}\n\n${FOOTER}`
+        }, sendOpts).catch(() => {});
+    }
+}
+
+module.exports = runSong;
+module.exports.execute = async (sock, mek, extra = {}) => {
+    const targetJid = extra.from || mek?.key?.remoteJid;
+    return runSong(sock, mek, targetJid, extra.args || [], extra);
+};
