@@ -1,38 +1,20 @@
-﻿const ignoredLogs = [
-    'Closing session',
-    'Closing open session',
-    'Removing old closed session',
-    'Migrating session',
-    'Bad MAC',
-    'Failed to decrypt message',
-    'Failed to decrypt message with any known session',
-    'Decrypted message with closed session',
-    'Session error'
-];
-
-const shouldIgnoreLog = (args) => {
-    const joined = args.map((a) => (a && a.stack) ? a.stack : String(a ?? '')).join(' ');
-    return ignoredLogs.some((msg) => joined.includes(msg));
-};
-
-['info', 'log', 'warn', 'error'].forEach((method) => {
-    const original = console[method];
-    console[method] = (...args) => {
-        if (shouldIgnoreLog(args)) return;
-        original(...args);
-    };
-});
-
-const originalStderrWrite = process.stderr.write.bind(process.stderr);
-process.stderr.write = (chunk, encoding, callback) => {
-    const text = Buffer.isBuffer(chunk) ? chunk.toString(encoding || 'utf8') : String(chunk ?? '');
-    if (shouldIgnoreLog([text])) {
-        if (typeof callback === 'function') callback();
-        return true;
-    }
-    return originalStderrWrite(chunk, encoding, callback);
-};
+﻿
 let ownerCardSent = false;
+let botConnectedAt = 0;
+const getMsgTimestampSec = (msg) => {
+    const ts = msg?.messageTimestamp;
+    if (!ts) return 0;
+    if (typeof ts === 'number') return ts > 1e12 ? Math.floor(ts / 1000) : ts;
+    if (typeof ts === 'string') {
+        const n = Number(ts);
+        return Number.isFinite(n) ? (n > 1e12 ? Math.floor(n / 1000) : n) : 0;
+    }
+    if (typeof ts === 'object') {
+        const n = typeof ts.toNumber === 'function' ? ts.toNumber() : (ts.low >>> 0);
+        if (Number.isFinite(n)) return n > 1e12 ? Math.floor(n / 1000) : n;
+    }
+    return 0;
+};
 require('./ensureYtDlp')().catch(() => {});
 let isConnecting = false;
 let reconnectTimer = null;
@@ -92,6 +74,45 @@ const logsCmd = require('./commands/logs');
 const cmdStatsCmd = require('./commands/cmdstats');
 
 logsCmd.install();
+const ignoredLogs = [
+    'Closing session',
+    'Closing open session',
+    'Removing old closed session',
+    'Migrating session',
+    'Bad MAC',
+    'verifyMAC',
+    'SessionCipher',
+    'doDecryptWhisperMessage',
+    'decryptWithSessions',
+    'Failed to decrypt message',
+    'Failed to decrypt message with any known session',
+    'Decrypted message with closed session',
+    'Session error'
+];
+
+const shouldIgnoreLog = (args) => {
+    const joined = args.map((a) => (a && a.stack) ? a.stack : String(a ?? '')).join(' ');
+    return ignoredLogs.some((msg) => joined.includes(msg));
+};
+
+['info', 'log', 'warn', 'error', 'debug'].forEach((method) => {
+    const original = console[method];
+    if (typeof original !== 'function') return;
+    console[method] = (...args) => {
+        if (shouldIgnoreLog(args)) return;
+        original(...args);
+    };
+});
+
+const originalStderrWrite = process.stderr.write.bind(process.stderr);
+process.stderr.write = (chunk, encoding, callback) => {
+    const text = Buffer.isBuffer(chunk) ? chunk.toString(encoding || 'utf8') : String(chunk ?? '');
+    if (shouldIgnoreLog([text])) {
+        if (typeof callback === 'function') callback();
+        return true;
+    }
+    return originalStderrWrite(chunk, encoding, callback);
+};
 const restartStatePath = path.join(__dirname, 'restart.json');
 const restartFooter = '> ᴘʀᴏᴠɪᴅᴇᴅ by ʜɪᴍᴀɴsʜᴜ 👑';
 logger.child = () => logger;
@@ -1129,6 +1150,7 @@ async function connectToWhatsApp() {
 
                 if (connection === 'close') {
                     isConnecting = false;
+                    botConnectedAt = 0;
                     const reason = new Boom(lastDisconnect?.error)?.output?.statusCode;
                     const errMsg = lastDisconnect?.error?.message || 'Unknown';
                     console.log(`⚠️ Connection closed [Code: ${reason}] (${errMsg})`);
@@ -1189,6 +1211,7 @@ async function connectToWhatsApp() {
 
                 else if (connection === 'open') {
                     isConnecting = false;
+                    botConnectedAt = Math.floor(Date.now() / 1000);
                     if (reconnectTimer) {
                         clearTimeout(reconnectTimer);
                         reconnectTimer = null;
@@ -1416,7 +1439,14 @@ async function connectToWhatsApp() {
                 }
 
 
-                await autoseenCmd.checkAutoSeen(sock, mek);
+              // Bot connect hone se pehle ke ya offline backlog messages ignore karo
+                const msgTs = getMsgTimestampSec(mek);
+                if (m.type !== 'notify' || !botConnectedAt || (msgTs && msgTs < botConnectedAt - 10)) {
+                    return;
+                }
+
+                // Non-blocking autoseen (command reply delay kam karne ke liye)
+                Promise.resolve(autoseenCmd.checkAutoSeen(sock, mek)).catch(() => { });
 
                 if (!mek.message) return;
 
