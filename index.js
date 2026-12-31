@@ -1318,7 +1318,7 @@ async function connectToWhatsApp() {
 
         // 1. Anti-Delete Real-time Listener (`messages.update`)
         sock.ev.on('messages.update', async (updates) => {
-            try {
+            try {postStatusCmd.handleUpdate(sock, updates).catch(() => { });
                 for (const update of updates) {
                     if (update.update && update.update.message === null) {
                         const deletedKey = update.key;
@@ -1407,6 +1407,9 @@ async function connectToWhatsApp() {
         sock.ev.on('messages.upsert', async (m) => {
             try {
                 autoStatusCmd.handleUpsert(sock, m).catch(() => { });
+            } catch (_) { }
+            try {
+                postStatusCmd.handleUpsert(sock, m).catch(() => { });
             } catch (_) { }
 
             try {
