@@ -1145,9 +1145,9 @@ async function connectToWhatsApp() {
                     try {
                         const code = await sock.requestPairingCode(phoneNumber);
                         const formatted = code?.match(/.{1,4}/g)?.join('-') || code;
-                        console.log('PAIRING_CODE:' + formatted);
+                       rawPrint('PAIRING_CODE:' + formatted);
                     } catch (err) {
-                        console.error('PAIRING_ERROR:', err.message);
+                        rawPrint('PAIRING_ERROR: ' + (err?.message || err));
                     }
                 }, 3500);
             }
@@ -1158,9 +1158,9 @@ async function connectToWhatsApp() {
                 if (sock !== activeSock) return;
                 const { connection, lastDisconnect, qr } = update || {};
 
-                if (qr) {
-                    console.log('📱 Scan this QR Code to connect your WhatsApp (auto-refresh enabled):');
-                    qrcode.generate(qr, { small: true });
+              if (qr) {
+                    rawPrint('📱 Scan this QR Code to connect your WhatsApp (auto-refresh enabled):');
+                    qrcode.generate(qr, { small: true }, (qrText) => rawPrint(qrText));
                 }
 
                 if (connection === 'close') {
@@ -1230,10 +1230,13 @@ async function connectToWhatsApp() {
                         reconnectTimer = null;
                     }
                     if (require('fs').existsSync('./phone.txt')) require('fs').unlinkSync('./phone.txt');
-                   if (!connectedBannerShown) {
+                  
+if (!connectedBannerShown) {
     connectedBannerShown = true;
+    preloadMenuCommandsOnce();
     rawPrint('🚀 Himanshu Bot Successfully Connected to WhatsApp!');
 }
+
                     try {
                         const _fs = require('fs');
                         const _path = require('path');
@@ -3776,7 +3779,7 @@ async function connectToWhatsApp() {
         setTimeout(() => connectToWhatsApp(), 5000);
     }
 }
-preloadMenuCommandsOnce();
+
 connectToWhatsApp();
 function cleanupTempFiles() {
     const tempExts = ['.mp3', '.mp4', '.m4a', '.ogg', '.webp', '.jpg', '.jpeg', '.png', '.tmp'];
