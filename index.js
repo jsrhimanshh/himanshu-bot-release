@@ -92,7 +92,7 @@ const isDuplicateMessage = (id) => {
     return false;
 };
 
-try { require('./ensureYtDlp')().catch(() => {}); } catch {}
+try { try { require('./ensureYtDlp')().catch(() => {}); } catch {} } catch {}
 let isConnecting = false;
 let reconnectTimer = null;
 let activeSock = null;
