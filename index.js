@@ -11,25 +11,35 @@ const processedMsgIds = new Map();
 const getNowUtcSec = () => Math.floor(Date.now() / 1000) - waClockSkewSec;
 
 const syncServerClock = () => {
-    try {
-        const req = https.request('https://www.google.com/generate_204', {
-            method: 'HEAD',
-            family: 4,
-            timeout: 4000
-        }, (res) => {
-            const serverSec = res.headers?.date ? Math.floor(Date.parse(res.headers.date) / 1000) : 0;
-            if (Number.isFinite(serverSec) && serverSec > 1700000000) {
-                const newSkew = Math.floor(Date.now() / 1000) - serverSec;
-                if (botConnectedAt) botConnectedAt += (waClockSkewSec - newSkew);
-                waClockSkewSec = newSkew;
-                clockSynced = true;
-            }
-            res.resume();
-        });
-        req.on('error', () => {});
-        req.on('timeout', () => { try { req.destroy(); } catch {} });
-        req.end();
-    } catch {}
+    const targets = ['https://www.google.com/generate_204', 'https://api.github.com/'];
+    const tryAt = (idx) => {
+        if (idx >= targets.length) return;
+        try {
+            const req = https.request(targets[idx], {
+                method: 'HEAD',
+                family: 4,
+                timeout: 4000,
+                headers: { 'User-Agent': 'HimanshuBot/1.0' }
+            }, (res) => {
+                const serverSec = res.headers?.date ? Math.floor(Date.parse(res.headers.date) / 1000) : 0;
+                res.resume();
+                if (Number.isFinite(serverSec) && serverSec > 1700000000) {
+                    const newSkew = Math.floor(Date.now() / 1000) - serverSec;
+                    if (botConnectedAt) botConnectedAt += (waClockSkewSec - newSkew);
+                    waClockSkewSec = newSkew;
+                    clockSynced = true;
+                } else {
+                    tryAt(idx + 1);
+                }
+            });
+            req.on('error', () => tryAt(idx + 1));
+            req.on('timeout', () => { try { req.destroy(); } catch {} tryAt(idx + 1); });
+            req.end();
+        } catch {
+            tryAt(idx + 1);
+        }
+    };
+    tryAt(0);
 };
 
 const getMsgTimestampSec = (msg) => {
@@ -82,7 +92,7 @@ const isDuplicateMessage = (id) => {
     return false;
 };
 
-require('./ensureYtDlp')().catch(() => {});
+try { require('./ensureYtDlp')().catch(() => {}); } catch {}
 let isConnecting = false;
 let reconnectTimer = null;
 let activeSock = null;
@@ -167,7 +177,7 @@ const shouldIgnoreLog = (args) => {
             lastBadMacAlertMs = now;
             const count = badMacHiddenCount;
             badMacHiddenCount = 0;
-            process.stdout.write(`[SESSION WARNING] ${count} decrypt errors (Bad MAC) aaye - duplicate bot instance band karo; agar reply na aaye toh auth_info_baileys fresh link karo.\n`);
+            process.stdout.write(`[SESSION WARNING] ${count} decrypt errors aaye - duplicate bot instance band karo; agar reply na aaye toh auth_info_baileys fresh link karo.\n`);
         }
     }
     return matched;
@@ -939,9 +949,13 @@ for (let i = 0; i < jokeSetups.length; i++) {
 }
 
 // Ultra-reliable helper for JSON APIs with IPv4, Redirect & Timeout protection
-const fetchJson = (url, timeoutMs = 8000) => {
+const fetchJson = (url, timeoutMs = 8000, redirects = 0) => {
     return new Promise((resolve, reject) => {
-        const req = https.get(url, {
+        if (!url || redirects > 5) return reject(new Error('Too many redirects'));
+        let parsedUrl;
+        try { parsedUrl = new URL(url); } catch (e) { return reject(e); }
+        const mod = parsedUrl.protocol === 'http:' ? http : https;
+        const req = mod.get(parsedUrl.toString(), {
             family: 4,
             timeout: timeoutMs,
             headers: {
@@ -950,13 +964,21 @@ const fetchJson = (url, timeoutMs = 8000) => {
             }
         }, (res) => {
             if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
-                return fetchJson(res.headers.location, timeoutMs).then(resolve).catch(reject);
+                let nextUrl = '';
+                try { nextUrl = new URL(res.headers.location, parsedUrl).toString(); } catch (e) { res.resume(); return reject(e); }
+                res.resume();
+                return fetchJson(nextUrl, timeoutMs, redirects + 1).then(resolve).catch(reject);
+            }
+            if (res.statusCode < 200 || res.statusCode >= 300) {
+                res.resume();
+                return reject(new Error('HTTP ' + res.statusCode));
             }
             let data = '';
             res.on('data', chunk => data += chunk);
             res.on('end', () => {
                 try { resolve(JSON.parse(data)); } catch (e) { reject(e); }
             });
+            res.on('error', reject);
         });
         req.on('timeout', () => { req.destroy(); reject(new Error('Timeout')); });
         req.on('error', err => reject(err));
@@ -1163,7 +1185,8 @@ async function connectToWhatsApp() {
         if (activeSock) {
             try {
                 activeSock.ev.removeAllListeners();
-                activeSock.ws?.close();
+                activeSock.end?.();
+                activeSock.ws?.close?.();
             } catch (_) { }
             activeSock = null;
         }
@@ -1372,7 +1395,9 @@ async function connectToWhatsApp() {
 
         // Contacts se LID <-> Asli Phone Number save karne ke liye
         const saveContactMapping = (contacts) => {
+            if (!Array.isArray(contacts)) return;
             for (const c of contacts) {
+                if (!c) continue;
                 const id = c.id ? c.id.split(':')[0] : '';
                 const lid = c.lid ? c.lid.split(':')[0] : '';
                 if (id.endsWith('@s.whatsapp.net') && lid.endsWith('@lid')) {
@@ -1383,7 +1408,7 @@ async function connectToWhatsApp() {
         sock.ev.on('contacts.upsert', saveContactMapping);
         sock.ev.on('contacts.update', saveContactMapping);
         sock.ev.on('messaging-history.set', ({ contacts }) => {
-            if (contacts) saveContactMapping(contacts);
+            if (Array.isArray(contacts)) saveContactMapping(contacts);
         });
 
         // Group Participants Update Listener (Welcome & Goodbye integration)
@@ -1399,10 +1424,12 @@ async function connectToWhatsApp() {
 
         // 1. Anti-Delete Real-time Listener (`messages.update`)
         sock.ev.on('messages.update', async (updates) => {
-try {
+            try {
+                if (!Array.isArray(updates)) return;
                 if (typeof postStatusCmd?.handleUpdate === 'function') {
                     Promise.resolve().then(() => postStatusCmd.handleUpdate(sock, updates)).catch(() => { });
-                }                for (const update of updates) {
+                }
+                for (const update of updates) {
                     if (update.update && update.update.message === null) {
                         const deletedKey = update.key;
                         const botNumber = sock.user?.id ? sock.user.id.split(':')[0] + '@s.whatsapp.net' : null;
@@ -1410,6 +1437,7 @@ try {
                         if (!botNumber || deletedKey.fromMe || deletedKey.participant === botNumber) continue;
 
                         const chatJid = deletedKey.remoteJid;
+                        if (!chatJid || chatJid === 'status@broadcast') continue;
                         const isGroup = chatJid.endsWith('@g.us');
 
                         let sourceLocation = '👤 Personal Chat (DM)';
@@ -1436,7 +1464,8 @@ try {
                             const msgType = Object.keys(innerMsg)[0];
 
                             if (msgType === 'conversation' || msgType === 'extendedTextMessage') {
-                                const textContent = innerMsg.conversation || innerMsg.extendedTextMessage?.text;
+                                const textContent = innerMsg.conversation || innerMsg.extendedTextMessage?.text || '';
+                                if (!textContent) continue;
                                 let alertText = `🚨 *ANTI-DELETE (TEXT)* 🚨\n\n` +
                                     `📍 *Location:* ${sourceLocation}\n` +
                                     `👤 *Deleted By:* ${senderTag}\n\n` +
@@ -1520,17 +1549,6 @@ try {
             const processSingleMessage = async (mek) => {
             try {
                 if (!mek || !mek.key) return;
-
-                for (const msgItem of (m.messages || [])) {
-                    if (msgItem?.key?.id && msgItem?.message) {
-                        messageStore.set(msgItem.key.id, msgItem);
-                        if (messageStore.size > 2000) {
-                            const firstKey = messageStore.keys().next().value;
-                            messageStore.delete(firstKey);
-                        }
-                    }
-                }
-
                 // ✅ Permanent View Once Saver - RUN FIRST (before autoseen delay)
                 if (mek.message) {
                     try {
@@ -1547,8 +1565,7 @@ try {
                 const isLiveSelfAppend =
                     m.type === 'append' &&
                     Boolean(mek.key?.fromMe) &&
-                    botConnectedMs > 0 &&
-                    Date.now() - botConnectedMs > 6000;
+                    (msgTs > 0 || (botConnectedMs > 0 && Date.now() - botConnectedMs > 6000));
 
                 if (!botConnectedAt || (!isLiveNotify && !isLiveSelfAppend)) {
                     return;
@@ -1565,8 +1582,6 @@ try {
                 if (typeof autoseenCmd?.checkAutoSeen === 'function') {
                     Promise.resolve().then(() => autoseenCmd.checkAutoSeen(sock, mek)).catch(() => { });
                 }
-
-                if (!mek.message) return;
 
                 const from = mek.key.remoteJid;
                 if (!from || from === 'status@broadcast') return;
@@ -1705,7 +1720,9 @@ try {
                 }
 
                 const args = body.trim().slice(currentPrefix.length).trim().split(/ +/);
-                const command = args.shift().toLowerCase();
+                const command = (args.shift() || '').toLowerCase();
+                if (!command) return;
+                currentCmdName = command;
 
 
                 // =========================================================================
@@ -1826,7 +1843,6 @@ try {
                         break;
                     }
 
-                    case 'setprefix':
                     case 'setprefix':
                     case 'prefix': {
                         if (!finalIsOwner) {
@@ -2284,7 +2300,7 @@ try {
                     case 'animate':
                     case 'emoji': {
                         try {
-                            const contextInfo = mek.message?.extendedTextMessage?.contextInfo;
+                            const contextInfo = innerMsg?.extendedTextMessage?.contextInfo;
                             const quotedMsg = contextInfo?.quotedMessage;
                             const quotedText = quotedMsg?.conversation ||
                                 quotedMsg?.extendedTextMessage?.text ||
@@ -2379,7 +2395,7 @@ try {
                     case 'tophoto':
                     case 'tovideo': {
                         try {
-                            const contextInfo = mek.message?.extendedTextMessage?.contextInfo;
+                            const contextInfo = innerMsg?.extendedTextMessage?.contextInfo;
                             const quotedMsg = contextInfo?.quotedMessage;
                             const stickerMsg = quotedMsg?.stickerMessage ||
                                 quotedMsg?.viewOnceMessage?.message?.stickerMessage ||
@@ -2545,7 +2561,7 @@ try {
 
                     case 'hack':
                     case 'prankhack': {
-                        const contextInfo = mek.message?.extendedTextMessage?.contextInfo;
+                        const contextInfo = innerMsg?.extendedTextMessage?.contextInfo;
                         const targetUser = contextInfo?.participant || (contextInfo?.mentionedJid && contextInfo.mentionedJid[0]);
                         const customTarget = args.join(' ');
 
@@ -2607,7 +2623,7 @@ try {
                         usedInsults.add(randomIndex);
                         const selectedInsult = insultList[randomIndex];
 
-                        const contextInfo = mek.message.extendedTextMessage?.contextInfo;
+                        const contextInfo = innerMsg?.extendedTextMessage?.contextInfo;
                         const targetUser = contextInfo?.participant || (contextInfo?.mentionedJid && contextInfo.mentionedJid[0]);
 
                         if (targetUser) {
@@ -2710,7 +2726,6 @@ try {
 
                   case 'chatbot':
                     case 'bot':
-                    case 'ai':
                     case 'chat': {
                         await chatbotCmd.run(sock, from, mek, args, currentPrefix, config, saveConfig, isOwner);
                         break;
@@ -2920,7 +2935,6 @@ try {
                         });
                         break;
                     }
-                    case 'ov':
                     case 'del':
                     case 'delete':
                     case 'afk':
@@ -3034,13 +3048,6 @@ try {
                         setTimeout(() => {
                             process.exit(1);
                         }, 1500);
-                        break;
-                    }
-
-                    case 'setprefix': {
-                        const setPrefixCommand = require('./commands/setprefix');
-                        const updatedPrefix = await setPrefixCommand(sock, mek, from, args, isOwner, Boolean(mek.key.fromMe), currentPrefix, config, saveConfig, lidPhoneMap);
-                        if (updatedPrefix) currentPrefix = updatedPrefix;
                         break;
                     }
 
@@ -3322,7 +3329,7 @@ try {
                             mono: (str) => {
                                 const map = {
                                     a: '𝚊', b: '𝚋', c: '𝚌', d: '𝚍', e: '𝚎', f: '𝚏', g: '𝚐', h: '𝚑', i: '𝚒', j: '𝚓', k: '𝚔', l: '𝚕', m: '𝚖', n: '𝚗', o: '𝚘', p: '𝚙', q: '𝚚', r: '𝚛', s: '𝚜', t: '𝚝', u: '𝚞', v: '𝚟', w: '𝚠', x: '𝚡', y: '𝚢', z: '𝚣',
-                                    A: '𝙰', B: 'B', C: '𝙲', D: '𝙳', E: '𝙴', F: 'FFFF', G: '𝙶', H: '𝙷', I: '𝙸', J: '𝙹', K: '𝙺', L: '𝙻', M: '𝙼', N: '𝙽', O: '𝙾', P: '𝙿', Q: '𝚀', R: '𝚁', S: '𝚂', T: '𝚃', U: '𝚄', V: '𝚅', W: '𝚆', X: '𝚇', Y: '𝚈', Z: '𝚉',
+                                    A: '𝙰', B: 'B', C: '𝙲', D: '𝙳', E: '𝙴', F: '𝙵', G: '𝙶', H: '𝙷', I: '𝙸', J: '𝙹', K: '𝙺', L: '𝙻', M: '𝙼', N: '𝙽', O: '𝙾', P: '𝙿', Q: '𝚀', R: '𝚁', S: '𝚂', T: '𝚃', U: '𝚄', V: '𝚅', W: '𝚆', X: '𝚇', Y: '𝚈', Z: '𝚉',
                                     0: '𝟶', 1: '𝟷', 2: '𝟸', 3: '𝟹', 4: '𝟺', 5: '𝟻', 6: '𝟼', 7: '𝟽', 8: '𝟾', 9: '𝟿'
                                 };
                                 return str.split('').map(c => map[c] || c).join('');
@@ -3432,14 +3439,14 @@ try {
                     case 'qr':
                     case 'qrcode':
                     case 'generateqr': {
-                        const rawBody = mek.message?.conversation ||
-                            mek.message?.extendedTextMessage?.text ||
-                            mek.message?.imageMessage?.caption ||
-                            mek.message?.videoMessage?.caption ||
+                        const rawBody = innerMsg?.conversation ||
+                            innerMsg?.extendedTextMessage?.text ||
+                            innerMsg?.imageMessage?.caption ||
+                            innerMsg?.videoMessage?.caption ||
                             '';
                         const cmdArgText = rawBody.trim().replace(/^\S+\s*/, '').trim();
 
-                        const quotedMsg = mek.message?.extendedTextMessage?.contextInfo?.quotedMessage;
+                        const quotedMsg = innerMsg?.extendedTextMessage?.contextInfo?.quotedMessage;
                         const quotedText = (
                             quotedMsg?.conversation ||
                             quotedMsg?.extendedTextMessage?.text ||
@@ -3613,7 +3620,7 @@ try {
                             await sock.sendMessage(from, { text: reportText }, { quoted: mek });
                         } catch (e) {
                             await sock.sendMessage(from, { react: { text: '❌', key: mek.key } });
-                            await sock.sendMessage(from, { text: `❌ Weather data laane mein error aa gaya! Kripya city ya state ka naam sahi spelling ke sath likhein.\n\n> ᴘʀᴏᴠɪᴅᴇᴅ by ʜɪᴍᴀnsʜᴜ 👑`, quoted: mek });
+                            await sock.sendMessage(from, { text: `❌ Weather data laane mein error aa gaya! Kripya city ya state ka naam sahi spelling ke sath likhein.\n\n> ᴘʀᴏᴠɪᴅᴇᴅ by ʜɪᴍᴀnsʜᴜ 👑` }, { quoted: mek });
                         }
                         break;
                     }
@@ -3622,7 +3629,7 @@ try {
                     case 'translate':
                     case 'trans': {
                         try {
-                            const quotedMsg = mek.message.extendedTextMessage?.contextInfo?.quotedMessage;
+                            const quotedMsg = innerMsg?.extendedTextMessage?.contextInfo?.quotedMessage;
                             const quotedText = quotedMsg?.conversation ||
                                 quotedMsg?.extendedTextMessage?.text ||
                                 quotedMsg?.imageMessage?.caption ||
@@ -3720,7 +3727,7 @@ try {
                     case 'imagetotext':
                     case 'readimage': {
                         try {
-                            const contextInfo = mek.message.extendedTextMessage?.contextInfo;
+                            const contextInfo = innerMsg?.extendedTextMessage?.contextInfo;
                             const quotedMsg = contextInfo?.quotedMessage;
 
                             const isQuotedImage = quotedMsg?.imageMessage ||
@@ -3728,7 +3735,7 @@ try {
                                 quotedMsg?.viewOnceMessageV2?.message?.imageMessage ||
                                 (quotedMsg && Object.keys(quotedMsg).some(k => quotedMsg[k]?.imageMessage));
 
-                            const isDirectImage = mek.message?.imageMessage;
+                            const isDirectImage = innerMsg?.imageMessage;
 
                             if (!isQuotedImage && !isDirectImage) {
                                 await sock.sendMessage(from, { text: `⚠️ Kripya kisi bhi photo (Hindi ya English text wali) par reply karke \`${currentPrefix}ocr\` likhein!\n\n> ᴘʀᴏᴠɪᴅᴇᴅ by ʜɪᴍᴀnsʜᴜ 👑` }, { quoted: mek });
@@ -3758,7 +3765,7 @@ try {
                                     message: { imageMessage: actualImageMsg }
                                 };
                             } else {
-                                downloadMessageObj = mek;
+                                downloadMessageObj = { key: mek.key, message: innerMsg };
                             }
 
                             const buffer = await downloadMediaMessage(
@@ -3780,7 +3787,7 @@ try {
 
                         } catch (e) {
                             await sock.sendMessage(from, { react: { text: '❌', key: mek.key } });
-                            await sock.sendMessage(from, { text: `❌ OCR text extract karne mein error aa gaya!\n\n> ᴘʀᴏᴠɪᴅᴇᴅ by ʜɪᴍᴀnsʜᴜ 👑`, quoted: mek });
+                            await sock.sendMessage(from, { text: `❌ OCR text extract karne mein error aa gaya!\n\n> ᴘʀᴏᴠɪᴅᴇᴅ by ʜɪᴍᴀnsʜᴜ 👑` }, { quoted: mek });
                         }
                         break;
                     }
@@ -3789,7 +3796,7 @@ try {
                     case 's':
                     case 'stiker': {
                         try {
-                            const contextInfo = mek.message.extendedTextMessage?.contextInfo;
+                            const contextInfo = innerMsg?.extendedTextMessage?.contextInfo;
                             const quotedMsg = contextInfo?.quotedMessage;
 
                             const isQuotedImage = quotedMsg?.imageMessage ||
@@ -3797,7 +3804,7 @@ try {
                                 quotedMsg?.viewOnceMessageV2?.message?.imageMessage ||
                                 (quotedMsg && Object.keys(quotedMsg).some(k => quotedMsg[k]?.imageMessage));
 
-                            const isDirectImage = mek.message?.imageMessage;
+                            const isDirectImage = innerMsg?.imageMessage;
 
                             if (!isQuotedImage && !isDirectImage) {
                                 await sock.sendMessage(from, {
@@ -3827,7 +3834,7 @@ try {
                                     message: { imageMessage: actualImageMsg }
                                 };
                             } else {
-                                downloadMessageObj = mek;
+                                downloadMessageObj = { key: mek.key, message: innerMsg };
                             }
 
                             const buffer = await downloadMediaMessage(
