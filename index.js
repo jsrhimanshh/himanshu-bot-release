@@ -58,7 +58,9 @@ const logsCmd = require('./commands/logs');
 const cmdStatsCmd = require('./commands/cmdstats');
 
 const rawStdoutWrite = process.stdout.write.bind(process.stdout);
+
 logsCmd.install();
+
 const rawPrint = (msg) => {
     try { rawStdoutWrite(String(msg ?? '') + '\n'); } catch {}
 };
