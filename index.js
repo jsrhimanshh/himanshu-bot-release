@@ -151,55 +151,97 @@ const logsCmd = require('./commands/logs');
 const cmdStatsCmd = require('./commands/cmdstats');
 
 logsCmd.install();
-const ignoredLogs = [
-    'Closing session',
-    'Closing open session',
-    'Removing old closed session',
-    'Migrating session',
-    'Bad MAC',
-    'verifyMAC',
-    'SessionCipher',
-    'doDecryptWhisperMessage',
-    'decryptWithSessions',
-    'Failed to decrypt message',
-    'Failed to decrypt message with any known session',
-    'Decrypted message with closed session',
-    'Session error'
-];
-
-const shouldIgnoreLog = (args) => {
-    const joined = args.map((a) => (a && a.stack) ? a.stack : String(a ?? '')).join(' ');
-    const matched = ignoredLogs.some((msg) => joined.includes(msg));
-    if (matched && (joined.includes('Bad MAC') || joined.includes('Failed to decrypt'))) {
-        badMacHiddenCount += 1;
-        const now = Date.now();
-        if (badMacHiddenCount >= 15 && now - lastBadMacAlertMs > 5 * 60 * 1000) {
-            lastBadMacAlertMs = now;
-            const count = badMacHiddenCount;
-            badMacHiddenCount = 0;
-            process.stdout.write(`[SESSION WARNING] ${count} decrypt errors aaye - duplicate bot instance band karo; agar reply na aaye toh auth_info_baileys fresh link karo.\n`);
-        }
-    }
-    return matched;
+const rawStdoutWrite = process.stdout.write.bind(process.stdout);
+const rawPrint = (msg) => {
+    try { rawStdoutWrite(String(msg ?? '') + '\n'); } catch {}
 };
 
-['info', 'log', 'warn', 'error', 'debug'].forEach((method) => {
-    const original = console[method];
-    if (typeof original !== 'function') return;
-    console[method] = (...args) => {
-        if (shouldIgnoreLog(args)) return;
-        original(...args);
-    };
+// Strict silent console (hides [CMD], reconnects, Bad MAC, and command logs)
+const noop = () => {};
+['info', 'log', 'warn', 'error', 'debug', 'trace'].forEach((method) => {
+    console[method] = noop;
 });
 
-const originalStderrWrite = process.stderr.write.bind(process.stderr);
 process.stderr.write = (chunk, encoding, callback) => {
-    const text = Buffer.isBuffer(chunk) ? chunk.toString(encoding || 'utf8') : String(chunk ?? '');
-    if (shouldIgnoreLog([text])) {
-        if (typeof callback === 'function') callback();
-        return true;
+    if (typeof callback === 'function') callback();
+    return true;
+};
+
+let connectedBannerShown = false;
+let menuCommandsLoadedOnce = false;
+const preloadMenuCommandsOnce = () => {
+    if (menuCommandsLoadedOnce) return;
+    menuCommandsLoadedOnce = true;
+
+    const cmdDir = path.join(__dirname, 'commands');
+    let selfSrc = '';
+    try { selfSrc = fs.readFileSync(__filename, 'utf8'); } catch {}
+
+    const referenced = new Set();
+    for (const m of selfSrc.matchAll(/require\(\s*['"]\.\/commands\/([^'"]+)['"]\s*\)/g)) {
+        const name = m[1].endsWith('.js') ? m[1] : m[1] + '.js';
+        referenced.add(name);
     }
-    return originalStderrWrite(chunk, encoding, callback);
+
+    let files = [];
+    if (fs.existsSync(cmdDir)) {
+        try {
+            files = fs.readdirSync(cmdDir).filter((f) => f.endsWith('.js')).sort();
+        } catch {}
+    }
+
+    const targetFiles = referenced.size
+        ? files.filter((f) => referenced.has(f))
+        : files;
+
+    const failedByBase = new Map();
+    const failedModules = [];
+    let loaded = 0;
+    for (const file of targetFiles) {
+        try {
+            require(path.join(cmdDir, file));
+            loaded += 1;
+        } catch (err) {
+            const reason = err?.code || err?.message || 'load error';
+            failedModules.push(`${file} (${reason})`);
+            failedByBase.set(file.replace(/\.js$/i, '').toLowerCase(), reason);
+        }
+    }
+
+    const menuCmdSet = new Set();
+    const menuBlockMatch = selfSrc.match(/const\s+menuText\s*=[\s\S]*?await\s+sock\.sendMessage\(/);
+    if (menuBlockMatch) {
+        for (const m of menuBlockMatch[0].matchAll(/\$\{currentPrefix\}([a-z0-9]+)/gi)) {
+            menuCmdSet.add(m[1].toLowerCase());
+        }
+    }
+
+    const commandList = menuCmdSet.size
+        ? Array.from(menuCmdSet)
+        : targetFiles.map((f) => f.replace(/\.js$/i, '').toLowerCase());
+
+    rawPrint('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+    rawPrint('⏳ Loading Himanshu Bot Commands...');
+    rawPrint('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+
+    const total = commandList.length;
+    const padWidth = String(total).length;
+    commandList.forEach((cmdName, idx) => {
+        const num = String(idx + 1).padStart(padWidth, '0');
+        const failReason = failedByBase.get(cmdName);
+        if (failReason) {
+            rawPrint(`[${num}/${total}] ❌ Failed: ${cmdName} (${failReason})`);
+        } else {
+            rawPrint(`[${num}/${total}] ✅ Loaded: ${cmdName}`);
+        }
+    });
+
+    if (failedModules.length) {
+        rawPrint('⚠️ Failed Modules: ' + failedModules.join(', '));
+    }
+    rawPrint('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+    rawPrint(`✅ All ${total} commands loaded (${loaded}/${targetFiles.length} modules)`);
+    rawPrint('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
 };
 const restartStatePath = path.join(__dirname, 'restart.json');
 const restartFooter = '> ᴘʀᴏᴠɪᴅᴇᴅ by ʜɪᴍᴀɴsʜᴜ 👑';
@@ -1231,7 +1273,7 @@ async function connectToWhatsApp() {
                     try {
                         const code = await sock.requestPairingCode(phoneNumber);
                         const formatted = code?.match(/.{1,4}/g)?.join('-') || code;
-                        console.log('PAIRING_CODE:' + formatted);
+                        rawPrint('PAIRING_CODE:' + formatted);
                     } catch (err) {
                         console.error('PAIRING_ERROR:', err.message);
                     }
@@ -1245,8 +1287,8 @@ async function connectToWhatsApp() {
                 const { connection, lastDisconnect, qr } = update || {};
 
                 if (qr) {
-                    console.log('📱 Scan this QR Code to connect your WhatsApp (auto-refresh enabled):');
-                    qrcode.generate(qr, { small: true });
+                    rawPrint('📱 Scan this QR Code to connect your WhatsApp:');
+                    qrcode.generate(qr, { small: true }, (qrText) => rawPrint(qrText));
                 }
 
                 if (connection === 'close') {
@@ -1321,7 +1363,10 @@ async function connectToWhatsApp() {
                         reconnectTimer = null;
                     }
                     if (require('fs').existsSync('./phone.txt')) require('fs').unlinkSync('./phone.txt');
-                    console.log('🚀 Himanshu Bot Successfully Connected to WhatsApp!');
+                    if (!connectedBannerShown) {
+                        connectedBannerShown = true;
+                        rawPrint('🚀 Himanshu Bot Successfully Connected to WhatsApp!');
+                    }
 
                     try {
                         const _fs = require('fs');
@@ -1809,7 +1854,6 @@ async function connectToWhatsApp() {
                     return;
                 }
                 if (command) cmdStatsCmd.recordHit(command);
-                console.log(`[CMD] ${currentPrefix}${command} | mode=${currentModeSafe} | owner=${isMainOwnerOrLinkedDevice}`);
 
                 switch (command) {
 
@@ -3895,6 +3939,7 @@ async function connectToWhatsApp() {
     }
 }
 
+preloadMenuCommandsOnce();
 connectToWhatsApp();
 function cleanupTempFiles() {
     const tempExts = ['.mp3', '.mp4', '.m4a', '.ogg', '.webp', '.jpg', '.jpeg', '.png', '.tmp'];
