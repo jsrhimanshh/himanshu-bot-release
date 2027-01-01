@@ -1,20 +1,87 @@
 ﻿
 let ownerCardSent = false;
 let botConnectedAt = 0;
+let botConnectedMs = 0;
+let waClockSkewSec = 0;
+let clockSynced = false;
+let badMacHiddenCount = 0;
+let lastBadMacAlertMs = 0;
+const processedMsgIds = new Map();
+
+const getNowUtcSec = () => Math.floor(Date.now() / 1000) - waClockSkewSec;
+
+const syncServerClock = () => {
+    try {
+        const req = https.request('https://www.google.com/generate_204', {
+            method: 'HEAD',
+            family: 4,
+            timeout: 4000
+        }, (res) => {
+            const serverSec = res.headers?.date ? Math.floor(Date.parse(res.headers.date) / 1000) : 0;
+            if (Number.isFinite(serverSec) && serverSec > 1700000000) {
+                const newSkew = Math.floor(Date.now() / 1000) - serverSec;
+                if (botConnectedAt) botConnectedAt += (waClockSkewSec - newSkew);
+                waClockSkewSec = newSkew;
+                clockSynced = true;
+            }
+            res.resume();
+        });
+        req.on('error', () => {});
+        req.on('timeout', () => { try { req.destroy(); } catch {} });
+        req.end();
+    } catch {}
+};
+
 const getMsgTimestampSec = (msg) => {
     const ts = msg?.messageTimestamp;
     if (!ts) return 0;
-    if (typeof ts === 'number') return ts > 1e12 ? Math.floor(ts / 1000) : ts;
+    if (typeof ts === 'number') return ts > 1e12 ? Math.floor(ts / 1000) : Math.floor(ts);
+    if (typeof ts === 'bigint') {
+        const n = Number(ts);
+        return Number.isFinite(n) ? (n > 1e12 ? Math.floor(n / 1000) : Math.floor(n)) : 0;
+    }
     if (typeof ts === 'string') {
         const n = Number(ts);
-        return Number.isFinite(n) ? (n > 1e12 ? Math.floor(n / 1000) : n) : 0;
+        return Number.isFinite(n) ? (n > 1e12 ? Math.floor(n / 1000) : Math.floor(n)) : 0;
     }
     if (typeof ts === 'object') {
         const n = typeof ts.toNumber === 'function' ? ts.toNumber() : (ts.low >>> 0);
-        if (Number.isFinite(n)) return n > 1e12 ? Math.floor(n / 1000) : n;
+        if (Number.isFinite(n)) return n > 1e12 ? Math.floor(n / 1000) : Math.floor(n);
     }
     return 0;
 };
+
+const unwrapAnyMessage = (raw) => {
+    let cur = raw;
+    for (let i = 0; i < 6; i++) {
+        if (!cur || typeof cur !== 'object') break;
+        const next =
+            cur.deviceSentMessage?.message ||
+            cur.ephemeralMessage?.message ||
+            cur.viewOnceMessage?.message ||
+            cur.viewOnceMessageV2?.message ||
+            cur.viewOnceMessageV2Extension?.message ||
+            cur.documentWithCaptionMessage?.message ||
+            cur.editedMessage?.message;
+        if (!next) break;
+        cur = next;
+    }
+    return cur || null;
+};
+
+const isDuplicateMessage = (id) => {
+    if (!id) return false;
+    const now = Date.now();
+    const prev = processedMsgIds.get(id);
+    if (prev && now - prev < 5 * 60 * 1000) return true;
+    processedMsgIds.set(id, now);
+    if (processedMsgIds.size > 1500) {
+        const firstKey = processedMsgIds.keys().next().value;
+        processedMsgIds.delete(firstKey);
+    }
+    return false;
+};
+
 require('./ensureYtDlp')().catch(() => {});
 let isConnecting = false;
 let reconnectTimer = null;
@@ -92,7 +159,18 @@ const ignoredLogs = [
 
 const shouldIgnoreLog = (args) => {
     const joined = args.map((a) => (a && a.stack) ? a.stack : String(a ?? '')).join(' ');
-    return ignoredLogs.some((msg) => joined.includes(msg));
+    const matched = ignoredLogs.some((msg) => joined.includes(msg));
+    if (matched && (joined.includes('Bad MAC') || joined.includes('Failed to decrypt'))) {
+        badMacHiddenCount += 1;
+        const now = Date.now();
+        if (badMacHiddenCount >= 15 && now - lastBadMacAlertMs > 5 * 60 * 1000) {
+            lastBadMacAlertMs = now;
+            const count = badMacHiddenCount;
+            badMacHiddenCount = 0;
+            process.stdout.write(`[SESSION WARNING] ${count} decrypt errors (Bad MAC) aaye - duplicate bot instance band karo; agar reply na aaye toh auth_info_baileys fresh link karo.\n`);
+        }
+    }
+    return matched;
 };
 
 ['info', 'log', 'warn', 'error', 'debug'].forEach((method) => {
@@ -1151,6 +1229,7 @@ async function connectToWhatsApp() {
                 if (connection === 'close') {
                     isConnecting = false;
                     botConnectedAt = 0;
+                    botConnectedMs = 0;
                     const reason = new Boom(lastDisconnect?.error)?.output?.statusCode;
                     const errMsg = lastDisconnect?.error?.message || 'Unknown';
                     console.log(`⚠️ Connection closed [Code: ${reason}] (${errMsg})`);
@@ -1211,7 +1290,9 @@ async function connectToWhatsApp() {
 
                 else if (connection === 'open') {
                     isConnecting = false;
-                    botConnectedAt = Math.floor(Date.now() / 1000);
+                    botConnectedAt = getNowUtcSec();
+                    botConnectedMs = Date.now();
+                    syncServerClock();
                     if (reconnectTimer) {
                         clearTimeout(reconnectTimer);
                         reconnectTimer = null;
@@ -1318,8 +1399,10 @@ async function connectToWhatsApp() {
 
         // 1. Anti-Delete Real-time Listener (`messages.update`)
         sock.ev.on('messages.update', async (updates) => {
-            try {postStatusCmd.handleUpdate(sock, updates).catch(() => { });
-                for (const update of updates) {
+try {
+                if (typeof postStatusCmd?.handleUpdate === 'function') {
+                    Promise.resolve().then(() => postStatusCmd.handleUpdate(sock, updates)).catch(() => { });
+                }                for (const update of updates) {
                     if (update.update && update.update.message === null) {
                         const deletedKey = update.key;
                         const botNumber = sock.user?.id ? sock.user.id.split(':')[0] + '@s.whatsapp.net' : null;
@@ -1409,7 +1492,9 @@ async function connectToWhatsApp() {
                 autoStatusCmd.handleUpsert(sock, m).catch(() => { });
             } catch (_) { }
             try {
-                postStatusCmd.handleUpsert(sock, m).catch(() => { });
+                if (typeof postStatusCmd?.handleUpsert === 'function') {
+                    Promise.resolve().then(() => postStatusCmd.handleUpsert(sock, m)).catch(() => { });
+                }
             } catch (_) { }
 
             try {
@@ -1420,7 +1505,19 @@ async function connectToWhatsApp() {
                 });
             } catch (_) { }
 
-            const mek = m.messages && m.messages[0];
+            if (sock !== activeSock) return;
+            const incomingMessages = Array.isArray(m?.messages) ? m.messages : [];
+            for (const msgItem of incomingMessages) {
+                if (msgItem?.key?.id && msgItem?.message) {
+                    messageStore.set(msgItem.key.id, msgItem);
+                    if (messageStore.size > 2000) {
+                        const firstKey = messageStore.keys().next().value;
+                        messageStore.delete(firstKey);
+                    }
+                }
+            }
+
+            const processSingleMessage = async (mek) => {
             try {
                 if (!mek || !mek.key) return;
 
@@ -1442,14 +1539,32 @@ async function connectToWhatsApp() {
                 }
 
 
-              // Bot connect hone se pehle ke ya offline backlog messages ignore karo
+             if (!mek.message) return;
+
+                // Bot connect hone se pehle ke purane backlog messages ignore karo (clock-skew & self-chat safe)
                 const msgTs = getMsgTimestampSec(mek);
-                if (m.type !== 'notify' || !botConnectedAt || (msgTs && msgTs < botConnectedAt - 10)) {
+                const isLiveNotify = m.type === 'notify';
+                const isLiveSelfAppend =
+                    m.type === 'append' &&
+                    Boolean(mek.key?.fromMe) &&
+                    botConnectedMs > 0 &&
+                    Date.now() - botConnectedMs > 6000;
+
+                if (!botConnectedAt || (!isLiveNotify && !isLiveSelfAppend)) {
+                    return;
+                }
+                const graceSec = clockSynced ? 15 : 45;
+                if (msgTs && msgTs < botConnectedAt - graceSec) {
+                    return;
+                }
+                if (isDuplicateMessage(mek.key?.id)) {
                     return;
                 }
 
-                // Non-blocking autoseen (command reply delay kam karne ke liye)
-                Promise.resolve(autoseenCmd.checkAutoSeen(sock, mek)).catch(() => { });
+                // Non-blocking autoseen (sync throw & delay safe)
+                if (typeof autoseenCmd?.checkAutoSeen === 'function') {
+                    Promise.resolve().then(() => autoseenCmd.checkAutoSeen(sock, mek)).catch(() => { });
+                }
 
                 if (!mek.message) return;
 
@@ -1534,12 +1649,7 @@ async function connectToWhatsApp() {
 
                 const finalIsOwner = Boolean(isOwner) || Boolean(mek.key.fromMe);
 
-                // Universal Body Extractor (Fixed + deviceSentMessage)
-                const innerMsg = mek.message?.deviceSentMessage?.message ||
-                    mek.message?.ephemeralMessage?.message ||
-                    mek.message?.viewOnceMessage?.message ||
-                    mek.message?.viewOnceMessageV2?.message ||
-                    mek.message;
+               const innerMsg = unwrapAnyMessage(mek.message) || mek.message;
                 const type = Object.keys(innerMsg || {})[0];
                 const body = innerMsg?.conversation ||
                     innerMsg?.extendedTextMessage?.text ||
@@ -1682,6 +1792,7 @@ async function connectToWhatsApp() {
                     return;
                 }
                 if (command) cmdStatsCmd.recordHit(command);
+                console.log(`[CMD] ${currentPrefix}${command} | mode=${currentModeSafe} | owner=${isMainOwnerOrLinkedDevice}`);
 
                 switch (command) {
 
@@ -3763,6 +3874,11 @@ async function connectToWhatsApp() {
                 const _safeCmd = typeof command !== 'undefined' ? command : '';
                 if (_safeCmd) cmdStatsCmd.recordError(_safeCmd, err);
                 logsCmd.record('ERROR', _safeCmd || 'UPSERT', err);
+            }
+            };
+
+            for (const incomingMek of incomingMessages) {
+                await processSingleMessage(incomingMek);
             }
         });
     } catch (err) {
